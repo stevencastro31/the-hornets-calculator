@@ -10,21 +10,61 @@
     import { MaskType } from "$lib/enums/MaskType";
     import SpoolHUD from "./SpoolHUD.svelte";
 
-    let { loadout }: { loadout: UserLoadout} = $props();
+    let { loadout }: { loadout: UserLoadout } = $props();
     let crestType: CrestType = $derived(loadout.crest);
     let isActive = $derived(loadout.crestIsActive);
+    let displayedCrest = $state<CrestType>(loadout.crest);
 
-    let { crestHUDInfo, crestHUDPath }: { crestHUDInfo: HUDInfo | undefined, crestHUDPath: string } = $derived.by(() => {
-        let info: HUDInfo | undefined;
-        let path: string = HUD_UIS[crestType];
+    async function preload(path: string) {
+        const img = new Image();
+        img.src = path;
+        try {
+            await img.decode();
+        } catch {
+            // handle failed image loading if necessary
+        }
+    }
 
-        if (isActive) info = HUD_DATA[crestType][HUDState.ACTIVE];
-        if (info === undefined)
-            info = HUD_DATA[crestType][HUDState.INACTIVE];
-        else
-            path = path.slice(0, 11) + "active/" + path.slice(11);
-        return { crestHUDInfo: info, crestHUDPath: path };
+    $effect(() => {
+        const nextCrest = crestType;
+        let cancelled = false;
+
+        let inactivePath = HUD_UIS[nextCrest];
+        const paths = [inactivePath];
+
+        if (HUD_DATA[nextCrest][HUDState.ACTIVE] != undefined) {
+            let activePath = inactivePath.slice(0, 11) + "active/" + inactivePath.slice(11);
+            paths.push(activePath);
+        }
+
+        Promise.all(paths.map(preload)).then(() => {
+            if (!cancelled) {
+                displayedCrest = nextCrest;
+            }
+        });
+        return () => { cancelled = true; };
     });
+
+    let crestHUDInfo = $derived(HUD_DATA[displayedCrest][HUDState.INACTIVE]);
+    let crestHUDPath = $derived(HUD_UIS[displayedCrest]);
+    let crestHUDInfoActive = $derived(HUD_DATA[displayedCrest][HUDState.ACTIVE]);
+    let crestHUDPathActive = $derived(
+        crestHUDPath.slice(0, 11) + "active/" + crestHUDPath.slice(11)
+    );
+    let noActive = $derived(crestHUDInfoActive == undefined);
+
+    // let { crestHUDInfo, crestHUDPath }: { crestHUDInfo: HUDInfo | undefined, crestHUDPath: string } = $derived.by(() => {
+    //     let info: HUDInfo | undefined;
+    //     let path: string = HUD_UIS[crestType];
+    //     if (isActive) info = HUD_DATA[crestType][HUDState.ACTIVE];
+    //     if (info === undefined)
+    //         info = HUD_DATA[crestType][HUDState.INACTIVE];
+    //     else
+    //         path = path.slice(0, 11) + "active/" + path.slice(11);
+    //     return { crestHUDInfo: info, crestHUDPath: path };
+    // });
+
+    /// how about render both versions and just swap visiblity
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -37,7 +77,10 @@
             <div class="dev outer-circle flex items-center justify-center" onclick={() => { loadout.ToggleCrest(); }} ><div class="inner-circle"></div></div>
             <div class="dev line"></div>
 
-            <img src={crestHUDPath} alt="crest HUD" class="absolute" style={`top: ${(crestHUDInfo!.top + 4) * 0.25}rem; left: ${((crestHUDInfo!.left + 12) * 0.25) - 2}rem; scale: ${crestHUDInfo!.scale}%;`}/>
+            <img src={crestHUDPath} alt="crest HUD" class="absolute" style={`top: ${(crestHUDInfo!.top + 4) * 0.25}rem; left: ${((crestHUDInfo!.left + 12) * 0.25) - 2}rem; scale: ${crestHUDInfo!.scale}%;`} class:invisible={isActive && !noActive}/>
+            {#if !noActive}
+                <img src={crestHUDPathActive} alt="crest HUD" class="absolute" style={`top: ${(crestHUDInfoActive!.top + 4) * 0.25}rem; left: ${((crestHUDInfoActive!.left + 12) * 0.25) - 2}rem; scale: ${crestHUDInfoActive!.scale}%;`} class:invisible={!isActive}/>
+            {/if}
         </div>
      </div>
 
