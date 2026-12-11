@@ -5,6 +5,7 @@
     import { SlotType } from "$lib/enums/SlotType";
     import SlotUI from "../crest/SlotUI.svelte";
     import type { SkillType } from "$lib/enums/SkillType";
+    import { SKILL_DATA } from "$lib/objects/SkillData";
 
     let { data } : { data: UserLoadout } = $props();
 
@@ -29,9 +30,12 @@
     <div class="page md:px-8">
         <img src="assets/menu/silk_skill_heading.png" class="header" alt="header" draggable="false"/>
 
-        <div class="tools-container" style={`pointer-events: ${crestMenuState.activeSlot?.type === SlotType.Skill ? "auto" : "none"};`}>
+        <div class="tools-container">
         {#each skillInfo as info (info.skillType)}
-            <div class="w-20 h-22 m-3 my-2" onclick={ (e) => { HandleSkillClick(e, info.skillType )}}>
+            <div class="w-20 h-22 m-3 my-2 group" onclick={ (e) => { 
+                    if (crestMenuState.activeSlot?.type === SlotType.Skill)
+                        HandleSkillClick(e, info.skillType )
+                }}>
                 <div class="origin-top-left scale-60">
                     <SlotUI 
                         slotType={SlotType.Skill} 
@@ -41,6 +45,9 @@
                         isGlow={data.HasSkill(info.skillType)}
                         isDisabled={data.HasSkill(info.skillType)}
                         />
+
+                        <!-- Tool Tip Label -->
+                        <span class="absolute -top-18 left-16 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 tool-tip transition-all">{SKILL_DATA[info.skillType].name}</span>
                 </div>
             </div>
         {/each}
@@ -70,5 +77,17 @@
 
     img {
         user-select: none;
+    }
+
+    .tool-tip {
+        background-color: #030712;
+        border: 1px solid white;
+        border-radius: 1rem;
+        padding: 0.75rem;
+        width: max-content;
+        font-size: 1.5rem;
+        text-align: center;
+        white-space: nowrap;
+        font-weight: 500; 
     }
 </style>

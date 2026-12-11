@@ -77,7 +77,7 @@
 </script>
 
 
-<div class="relative w-32 h-36 aspect-32/36" class:z-50={isSelected} class:z-0={!isSelected} >
+<div class="relative w-32 h-36 aspect-32/36 group" class:z-50={isSelected} class:z-0={!isSelected} >
     <!-- Slot UI  -->
     {#if slotVisible}
         <img src={slotUIPath} alt="slot ui" class="common" draggable="false" style={`filter: brightness(${brightness})`}/>

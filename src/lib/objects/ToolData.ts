@@ -5,17 +5,17 @@ export const TOOL_DATA: Record<ToolType, ToolInfo> = {
     [ToolType.DruidsEye]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Druid's Eye"
     },
     [ToolType.DruidsEyes]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Druid's Eyes"
     },
     [ToolType.MagmaBell]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Magma Bell"
     },
     [ToolType.WardingBell]: {
         damage: [9, 14, 20, 25, 31],
@@ -30,17 +30,17 @@ export const TOOL_DATA: Record<ToolType, ToolInfo> = {
     [ToolType.FractuedMask]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Fractued Mask"
     },
     [ToolType.Multibinder]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Multibinder"
     },
     [ToolType.Weavelight]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Weavelight"
     },
     [ToolType.SawtoothCirclet]: {
         damage: [9, 14, 19, 23, 28],
@@ -50,17 +50,17 @@ export const TOOL_DATA: Record<ToolType, ToolInfo> = {
     [ToolType.InjectorBand]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Injector Band"
     },
     [ToolType.SpoolExtender]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Spool Extender"
     },
     [ToolType.ReserveBind]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Reserve Bind"
     },
     [ToolType.ClawMirror]: {
         damage: [21, 28, 34, 41, 47],
@@ -80,27 +80,27 @@ export const TOOL_DATA: Record<ToolType, ToolInfo> = {
     [ToolType.SnitchPick]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Snitch Pick"
     },
     [ToolType.VoltFilament]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Volt Filament"
     },
     [ToolType.QuickSling]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Quick Sling"
     },
     [ToolType.WreathOfPurity]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Wreath of Purity"
     },
     [ToolType.Longclaw]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Longclaw"
     },
     [ToolType.WispfireLantern]: {
         damage: [5, 8, 11, 14, 17],
@@ -110,12 +110,12 @@ export const TOOL_DATA: Record<ToolType, ToolInfo> = {
     [ToolType.EggOfFlealia]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Egg of Flealia"
     },
     [ToolType.PinBadge]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Pin Badge"
     },
 
     [ToolType.StraightPin]: {
@@ -231,7 +231,7 @@ export const TOOL_DATA: Record<ToolType, ToolInfo> = {
     [ToolType.PlasmiumPhial]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Plasmium Phial"
     },
     [ToolType.NeedlePhial]: {
         damage: [7, 11, 15, 20, 24],
@@ -242,66 +242,66 @@ export const TOOL_DATA: Record<ToolType, ToolInfo> = {
     [ToolType.Compass]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Compass"
     },
     [ToolType.ShardPendant]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Shard Pendant"
     },
     [ToolType.MagneticBrooch]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Magnetic Brooch"
     },
     [ToolType.WeightedBelt]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Weighted Belt"
     },
     [ToolType.BarbedBracelet]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Barbed Bracelet"
     },
     [ToolType.DeadBugsPurse]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Dead Bug's Purse"
     },
     [ToolType.ShellSatchel]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Shell Satchel"
     },
     [ToolType.MagnetiteDice]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Magnetite Dice"
     },
     [ToolType.ScuttleBrace]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Scuttle Brace"
     },
     [ToolType.AscendantsGrip]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Ascendant's Grip"
     },
     [ToolType.SpiderStrings]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Spider Strings"
     },
     [ToolType.SilkspeedAnklets]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Silkspeed Anklets"
     },
     [ToolType.ThiefsMark]: {
         damage: [],
         hits: 0,
-        name: ""
+        name: "Thief's Mark"
     }
 }

@@ -8,7 +8,7 @@ import { SlotDirection } from "$lib/enums/SlotDirection";
 // stores setting that determines how a crest is constructed visually
 export const CREST_DATA: Record<CrestType, CrestInfo> = {
     [CrestType.Architect]: {
-        name: "architect",
+        name: "Architect",
         type: CrestType.Architect,
         padding: [2, 2, 2, 2],
         slots: [
@@ -24,7 +24,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
         swingSpeedBrew: 3.6,
     },
     [CrestType.Beast]: {
-        name: "beast",
+        name: "Beast",
         type: CrestType.Beast,
         padding: [8, 8, 8, 8],
         slots: [
@@ -38,7 +38,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
         swingSpeedBrew: 3,
     },
     [CrestType.Cursed]: {
-        name: "cursed",
+        name: "Cursed",
         type: CrestType.Cursed,
         padding: [8, 8, 8, 8],
         slots: [], 
@@ -46,7 +46,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
         swingSpeedBrew: -1,
     },
     [CrestType.Hunter2]: {
-        name: "hunter 2",
+        name: "Hunter",
         type: CrestType.Hunter2,
         padding: [0, 16, 32, 16],
         slots: [
@@ -62,7 +62,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
         swingSpeedBrew: 3.6,
     },
     [CrestType.Hunter3]: {
-        name: "hunter 3",
+        name: "Hunter Evolved",
         type: CrestType.Hunter3,
         padding: [0, 8, 16, 8],
         slots: [
@@ -78,7 +78,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
         swingSpeedBrew: 3.6,
     },
     [CrestType.Hunter4]: {
-        name: "hunter 4",
+        name: "Hunter Fully Evolved",
         type: CrestType.Hunter4,
         padding: [0, 12, 24, 12],
         slots: [
@@ -94,7 +94,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
         swingSpeedBrew: 3.6,
     },
     [CrestType.Reaper]: {
-        name: "reaper",
+        name: "Reaper",
         type: CrestType.Reaper,
         padding: [0, 0, 0, 0],
         slots: [
@@ -110,7 +110,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
         swingSpeedBrew: 3.6,
     },
     [CrestType.Shaman]: {
-        name: "shaman",
+        name: "Shaman",
         type: CrestType.Shaman,
         padding: [4, 4, 4, 4],
         slots: [
@@ -124,7 +124,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
         swingSpeedBrew: -1,
     },
     [CrestType.Wanderer]:{
-        name: "wanderer",
+        name: "Wanderer",
         type: CrestType.Wanderer,
         padding: [20, 10, 0, 10],
         slots: [
@@ -140,7 +140,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
         swingSpeedBrew: 2.6,
     },
     [CrestType.Witch]: {
-        name: "witch",
+        name: "Witch",
         type: CrestType.Witch,
         padding: [0, 0, 0, 0],
         slots: [
@@ -155,7 +155,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
         swingSpeedBrew: 4.2,
     },
     [CrestType.Vesti]: {
-        name: "vesti",
+        name: "Vesti",
         type: CrestType.Vesti,
         padding: [5.5, 5.5, 5.5, 5.5],
         slots: [

@@ -12,6 +12,7 @@
     import { SlotType } from '$lib/enums/SlotType';
     import { LoadoutTabMenuState } from '$lib/class/LoadoutTabMenuState.svelte';
     import type { CrestMenuState } from '$lib/class/CrestMenuState.svelte';
+    import { TOOL_DATA } from '$lib/objects/ToolData';
 
     let { data } : { data: UserLoadout } = $props();
     let toolCarousel: SvelteCarousel;
@@ -58,9 +59,12 @@
         <div class="page">
             <img src="assets/menu/red_tools_heading.png" class="red tool header" alt="header" draggable="false"/>
 
-            <div class="tools-container" style={`pointer-events: ${crestMenuState.activeSlot?.type === SlotType.Attack ? "auto" : "none"};`}>
+            <div class="tools-container">
             {#each redToolInfo as info (info.toolType)}
-                <div class="max-w-20 max-h-22 m-2 my-1 items-center" onclick={ (e) => { HandleToolClick(e, info.toolType )}}>
+                <div class="relative max-w-20 max-h-22 m-2 my-1 items-center group" onclick={ (e) => { 
+                        if (crestMenuState.activeSlot?.type === SlotType.Attack)
+                            HandleToolClick(e, info.toolType )
+                    }}>
                     <div class="origin-top-left scale-60">
                         <SlotUI 
                             slotType={SlotType.Attack} 
@@ -71,6 +75,9 @@
                             isVenom={data.HasTool(ToolType.PollipPouch)}
                             isDisabled={loadoutTabMenuState.IsToolDisabled(info.toolType)}
                             />
+                        
+                        <!-- Tool Tip Label -->
+                        <span class="absolute -top-18 left-16 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 tool-tip transition-all">{TOOL_DATA[info.toolType].name}</span>
                     </div>
                 </div>
             {/each}
@@ -81,9 +88,12 @@
             <img src="assets/menu/blue_tools_heading.png" class="blue tool header" alt="header" draggable="false"/>
 
             <!-- <div class="tools-container" style={`pointer-events: ${toolTabMenuState.activeToolPageType === SlotType.Defense ? "all" : "none"};`}> -->
-            <div class="tools-container" style={`pointer-events: ${crestMenuState.activeSlot?.type === SlotType.Defense ? "auto" : "none"};`}>
+            <div class="tools-container">
             {#each TOOLS_BLUE as toolType (toolType)}
-                <div class="w-20 h-22 m-2 my-1" onclick={ (e) => { HandleToolClick(e, toolType )}}>
+                <div class="w-20 h-22 m-2 my-1 group" onclick={ (e) => { 
+                        if (crestMenuState.activeSlot?.type === SlotType.Defense)
+                            HandleToolClick(e, toolType )
+                    }}>
                     <div class="origin-top-left scale-60">
                         <SlotUI 
                             slotType={SlotType.Defense} 
@@ -93,6 +103,9 @@
                             isVenom={data.HasTool(ToolType.PollipPouch)}
                             isDisabled={loadoutTabMenuState.IsToolDisabled(toolType)}
                             />
+
+                        <!-- Tool Tip Label -->
+                        <span class="absolute -top-18 left-16 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 tool-tip transition-all">{TOOL_DATA[toolType].name}</span>
                     </div>
                 </div>
             {/each}
@@ -102,9 +115,12 @@
         <div class="page">
             <img src="assets/menu/yellow_tools_heading.png" class="yellow tool header" alt="header" draggable="false"/>
 
-            <div class="tools-container" style={`pointer-events: ${crestMenuState.activeSlot?.type === SlotType.Explore ? "auto" : "none"};`}>
+            <div class="tools-container">
             {#each TOOLS_YELLOW as toolType (toolType)}
-                <div class="w-20 h-22 m-2 my-1" onclick={ (e) => { HandleToolClick(e, toolType )}}>
+                <div class="w-20 h-22 m-2 my-1 group" onclick={ (e) => { 
+                        if (crestMenuState.activeSlot?.type === SlotType.Explore)
+                            HandleToolClick(e, toolType )
+                    }}>
                     <div class="origin-top-left scale-60">
                         <SlotUI 
                             slotType={SlotType.Explore} 
@@ -114,6 +130,9 @@
                             isVenom={data.HasTool(ToolType.PollipPouch)}
                             isDisabled={loadoutTabMenuState.IsToolDisabled(toolType)}
                             />
+
+                        <!-- Tool Tip Label -->
+                        <span class="absolute -top-18 left-16 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 tool-tip transition-all">{TOOL_DATA[toolType].name}</span>
                     </div>
                 </div>
             {/each}
@@ -133,6 +152,8 @@
         place-items: center;
         flex-shrink: 0;
         width: 100%;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
     }
 
     .header {
@@ -141,8 +162,8 @@
     }
 
     .arrows {
-        width: 3rem;
-        height: 3rem;
+        width: 2.25rem;
+        height: 2.25rem;
     }
 
     img {
@@ -158,5 +179,17 @@
         flex-wrap: wrap; 
         width: 95%; 
         place-content: center;
+    }
+
+    .tool-tip {
+        background-color: #030712;
+        border: 1px solid white;
+        border-radius: 1rem;
+        padding: 0.75rem;
+        width: max-content;
+        font-size: 1.5rem;
+        text-align: center;
+        white-space: nowrap;
+        font-weight: 500; 
     }
 </style>
