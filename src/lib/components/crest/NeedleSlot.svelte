@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { NeedleType } from "$lib/enums/NeedleType";
-    import { NEEDLE_UIS } from "$lib/objects/NeedleUI";
+    import { NeedleType } from "#lib/enums/NeedleType.ts";
+    import { NEEDLE_UIS } from "#lib/objects/NeedleUI.ts";
 
     let { needleType = NeedleType.Needle, isSelected = false } : { needleType: NeedleType, isSelected?: boolean } = $props();
 </script>

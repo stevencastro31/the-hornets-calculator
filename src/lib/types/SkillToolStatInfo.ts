@@ -1,5 +1,5 @@
-import { SkillType } from "$lib/enums/SkillType";
-import type { ToolType } from "$lib/enums/ToolType";
+import { SkillType } from "#lib/enums/SkillType.ts";
+import type { ToolType } from "#lib/enums/ToolType.ts";
 
 export type SkillToolStatInfo = {
     name: string,

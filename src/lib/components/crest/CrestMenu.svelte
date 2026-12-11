@@ -1,9 +1,9 @@
 <script lang="ts">
-    import { CREST_UIS } from "$lib/objects/CrestUI";
-    import type { UserLoadout } from "$lib/class/UserLoadout.svelte";
+    import { CREST_UIS } from "#lib/objects/CrestUI.ts";
+    import type { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
     import SlotUI from "./SlotUI.svelte";
-    import { ToolType } from "$lib/enums/ToolType";
-    import { CrestType } from "$lib/enums/CrestType";
+    import { ToolType } from "#lib/enums/ToolType.ts";
+    import { CrestType } from "#lib/enums/CrestType.ts";
 
     let { data } : { data: UserLoadout } = $props();
 

@@ -1,9 +1,9 @@
 import type { UserLoadout } from "./UserLoadout.svelte";
-import { TOOLS_RED } from "$lib/objects/ToolsRed";
-import { SlotDirection } from "$lib/enums/SlotDirection";
-import { ToolType } from "$lib/enums/ToolType";
-import { SkillType } from "$lib/enums/SkillType";
-import { SlotType } from "$lib/enums/SlotType";
+import { TOOLS_RED } from "#lib/objects/ToolsRed.ts";
+import { SlotDirection } from "#lib/enums/SlotDirection.ts";
+import { ToolType } from "#lib/enums/ToolType.ts";
+import { SkillType } from "#lib/enums/SkillType.ts";
+import { SlotType } from "#lib/enums/SlotType.ts";
 import { SvelteSet } from "svelte/reactivity";
 
 export class LoadoutTabMenuState {

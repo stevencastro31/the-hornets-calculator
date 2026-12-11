@@ -1,11 +1,11 @@
 <script lang="ts">    
-    import { UserLoadout } from "$lib/class/UserLoadout.svelte";
-    import { LoadoutTabMenuState } from "$lib/class/LoadoutTabMenuState.svelte";
-    import { CrestMenuState } from "$lib/class/CrestMenuState.svelte";
-    import { SlotType } from "$lib/enums/SlotType";
+    import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
+    import { LoadoutTabMenuState } from "#lib/class/LoadoutTabMenuState.svelte.ts";
+    import { CrestMenuState } from "#lib/class/CrestMenuState.svelte.ts";
+    import { SlotType } from "#lib/enums/SlotType.ts";
     import SlotUI from "../crest/SlotUI.svelte";
-    import type { SkillType } from "$lib/enums/SkillType";
-    import { SKILL_DATA } from "$lib/objects/SkillData";
+    import type { SkillType } from "#lib/enums/SkillType.ts";
+    import { SKILL_DATA } from "#lib/objects/SkillData.ts";
 
     let { data } : { data: UserLoadout } = $props();
 

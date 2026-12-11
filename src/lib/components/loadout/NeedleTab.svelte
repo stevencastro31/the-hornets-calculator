@@ -1,7 +1,7 @@
 <script lang="ts">
     import NeedleSlot from "../crest/NeedleSlot.svelte";
-    import { NeedleType } from "$lib/enums/NeedleType";
-    import { UserLoadout } from "$lib/class/UserLoadout.svelte";
+    import { NeedleType } from "#lib/enums/NeedleType.ts";
+    import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
 
     let { data } : { data: UserLoadout } = $props();
     let needles = [NeedleType.Needle, NeedleType.Sharpened, NeedleType.Shining, NeedleType.Hivesteel, NeedleType.PaleSteel];

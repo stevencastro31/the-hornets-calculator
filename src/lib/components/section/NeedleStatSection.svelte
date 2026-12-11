@@ -1,8 +1,8 @@
 <script lang="ts">
     import StatLabel from "../stats/StatLabel.svelte";
-    import { UserLoadout } from "$lib/class/UserLoadout.svelte";
-    import { CrestType } from "$lib/enums/CrestType";
-    import type { DamageCalculator } from "$lib/class/DamageCalculator.svelte";
+    import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
+    import { CrestType } from "#lib/enums/CrestType.ts";
+    import type { DamageCalculator } from "#lib/class/DamageCalculator.svelte.ts";
     import CheckBox from "../common/CheckBox.svelte";
 
     let { data } : { data: UserLoadout } = $props();

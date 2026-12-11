@@ -1,4 +1,4 @@
-import { SlotDirection } from "$lib/enums/SlotDirection";
+import { SlotDirection } from "#lib/enums/SlotDirection.ts";
 import { SlotType } from "../enums/SlotType";
 
 const base = "assets/menu/"

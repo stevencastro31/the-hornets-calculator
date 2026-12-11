@@ -1,18 +1,18 @@
 <script lang="ts">
-    import { SlotDirection } from "$lib/enums/SlotDirection";
-    import { SlotType } from "$lib/enums/SlotType";
-    import { SkillType } from "$lib/enums/SkillType";
-    import { ToolType } from "$lib/enums/ToolType";
+    import { SlotDirection } from "#lib/enums/SlotDirection.ts";
+    import { SlotType } from "#lib/enums/SlotType.ts";
+    import { SkillType } from "#lib/enums/SkillType.ts";
+    import { ToolType } from "#lib/enums/ToolType.ts";
 
-    import { SLOT_UIS } from "$lib/objects/SlotUI";
-    import { SLOT_ICONS } from "$lib/objects/SlotIcons";
-    import { TOOL_ICONS } from "$lib/objects/ToolIcons";
-    import { SKILL_ICONS } from "$lib/objects/SkillIcons";
-    import { GLOW_ICONS } from "$lib/objects/GlowIcons";
+    import { SLOT_UIS } from "#lib/objects/SlotUI.ts";
+    import { SLOT_ICONS } from "#lib/objects/SlotIcons.ts";
+    import { TOOL_ICONS } from "#lib/objects/ToolIcons.ts";
+    import { SKILL_ICONS } from "#lib/objects/SkillIcons.ts";
+    import { GLOW_ICONS } from "#lib/objects/GlowIcons.ts";
 
-    import { TOOLS_RED } from "$lib/objects/ToolsRed";
-    import { TOOLS_BLUE } from "$lib/objects/ToolsBlue";
-    import { TOOLS_YELLOW } from "$lib/objects/ToolsYellow";
+    import { TOOLS_RED } from "#lib/objects/ToolsRed.ts";
+    import { TOOLS_BLUE } from "#lib/objects/ToolsBlue.ts";
+    import { TOOLS_YELLOW } from "#lib/objects/ToolsYellow.ts";
 
     let { slotType, slotDirection = SlotDirection.Center, iconVisible = true, slotVisible = true, skillType, toolType, isVenom = false, isSelected = false, isGlow = false, isDisabled = false }: { 
         slotType: SlotType, 

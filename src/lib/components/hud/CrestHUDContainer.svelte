@@ -1,6 +1,6 @@
 <script lang="ts">
     import CrestHUD from "./CrestHUD.svelte";
-    import { UserLoadout } from "$lib/class/UserLoadout.svelte";
+    import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
 
     let { loadout }: { loadout: UserLoadout} = $props();
 

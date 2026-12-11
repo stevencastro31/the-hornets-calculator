@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { MaskType } from "$lib/enums/MaskType";
+    import { MaskType } from "#lib/enums/MaskType.ts";
 
     let { type = MaskType.Mask, isBarbed = false, isVenom = false, index = 0 }: { type?: MaskType, isBarbed?: boolean, isVenom?: boolean, index?: number } = $props();
 </script>

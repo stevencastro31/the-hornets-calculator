@@ -1,11 +1,11 @@
 <script lang="ts">
-    import EnemiesSection from "$lib/components/section/EnemiesSection.svelte";
-    import StatisticSection from "$lib/components/section/StatisticSection.svelte";
-    import LoadoutSection from "$lib/components/section/LoadoutSection.svelte";
-    import InfoButton from "$lib/components/common/InfoButton.svelte";
+    import EnemiesSection from "#lib/components/section/EnemiesSection.svelte";
+    import StatisticSection from "#lib/components/section/StatisticSection.svelte";
+    import LoadoutSection from "#lib/components/section/LoadoutSection.svelte";
+    import InfoButton from "#lib/components/common/InfoButton.svelte";
 
-    import { UserLoadout } from "$lib/class/UserLoadout.svelte";
-    import AboutOverlay from "$lib/components/common/AboutOverlay.svelte";
+    import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
+    import AboutOverlay from "#lib/components/common/AboutOverlay.svelte";
 
     let loadout: UserLoadout = new UserLoadout();
     let showOverlay: boolean = $state(false);

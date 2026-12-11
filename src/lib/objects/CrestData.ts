@@ -1,7 +1,7 @@
-import type { CrestInfo } from "$lib/types/CrestInfo";
+import type { CrestInfo } from "#lib/types/CrestInfo.ts";
 import { CrestType } from "../enums/CrestType";
 import { SlotType } from "../enums/SlotType";
-import { SlotDirection } from "$lib/enums/SlotDirection";
+import { SlotDirection } from "#lib/enums/SlotDirection.ts";
 
 // padding order: top right bottom left
 
@@ -62,7 +62,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
         swingSpeedBrew: 3.6,
     },
     [CrestType.Hunter3]: {
-        name: "Hunter Evolved",
+        name: "Evolved Hunter",
         type: CrestType.Hunter3,
         padding: [0, 8, 16, 8],
         slots: [
@@ -78,7 +78,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
         swingSpeedBrew: 3.6,
     },
     [CrestType.Hunter4]: {
-        name: "Hunter Fully Evolved",
+        name: "Fully Evolved Hunter",
         type: CrestType.Hunter4,
         padding: [0, 12, 24, 12],
         slots: [

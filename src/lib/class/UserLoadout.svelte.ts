@@ -1,15 +1,15 @@
 import { NeedleType } from "../enums/NeedleType";
 import { CrestType } from "../enums/CrestType";
-import { ToolType } from "$lib/enums/ToolType";
-import { SkillType } from "$lib/enums/SkillType";
-import { SlotType } from "$lib/enums/SlotType";
-import { SlotDirection } from "$lib/enums/SlotDirection";
+import { ToolType } from "#lib/enums/ToolType.ts";
+import { SkillType } from "#lib/enums/SkillType.ts";
+import { SlotType } from "#lib/enums/SlotType.ts";
+import { SlotDirection } from "#lib/enums/SlotDirection.ts";
 
-import { CREST_DATA } from "$lib/objects/CrestData";
-import { NEEDLE_DATA } from "$lib/objects/NeedleData";
+import { CREST_DATA } from "#lib/objects/CrestData.ts";
+import { NEEDLE_DATA } from "#lib/objects/NeedleData.ts";
 
-import type { CrestInfo } from "$lib/types/CrestInfo";
-import type { NeedleInfo } from "$lib/types/ItemInfo";
+import type { CrestInfo } from "#lib/types/CrestInfo.ts";
+import type { NeedleInfo } from "#lib/types/ItemInfo.ts";
 
 import { CrestMenuState } from "./CrestMenuState.svelte";
 import { LoadoutTabMenuState } from "./LoadoutTabMenuState.svelte";

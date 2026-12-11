@@ -1,5 +1,5 @@
 import { SkillType } from "../enums/SkillType";
-import type { SkillInfo } from "$lib/types/ItemInfo";
+import type { SkillInfo } from "#lib/types/ItemInfo.ts";
 
 export const SKILL_DATA: Record<SkillType, SkillInfo> = {
     [SkillType.SilkSpear]: {

@@ -1,18 +1,18 @@
-import { CrestType } from "$lib/enums/CrestType";
-import { ToolType } from "$lib/enums/ToolType";
+import { CrestType } from "#lib/enums/CrestType.ts";
+import { ToolType } from "#lib/enums/ToolType.ts";
 import { UserLoadout } from "./UserLoadout.svelte"
-import { RoundToEven } from "$lib/utils";
+import { RoundToEven } from "#lib/utils.ts";
 
-import { TOOLS_WITH_DAMAGE } from "$lib/objects/ToolsWithDamage";
-import { NEEDLE_STRIKE_HITS, NEEDLE_STRIKE_MULTIPLIER } from "$lib/objects/NeedleStrikeData";
-import { SKILL_DATA } from "$lib/objects/SkillData";
-import { TOOL_DATA } from "$lib/objects/ToolData";
+import { TOOLS_WITH_DAMAGE } from "#lib/objects/ToolsWithDamage.ts";
+import { NEEDLE_STRIKE_HITS, NEEDLE_STRIKE_MULTIPLIER } from "#lib/objects/NeedleStrikeData.ts";
+import { SKILL_DATA } from "#lib/objects/SkillData.ts";
+import { TOOL_DATA } from "#lib/objects/ToolData.ts";
 
-import type { SkillToolStatInfo } from "$lib/types/SkillToolStatInfo";
-import { SkillType } from "$lib/enums/SkillType";
-import { SKILL_ICONS } from "$lib/objects/SkillIcons";
-import type { SkillInfo, ToolInfo } from "$lib/types/ItemInfo";
-import { TOOL_ICONS } from "$lib/objects/ToolIcons";
+import type { SkillToolStatInfo } from "#lib/types/SkillToolStatInfo.ts";
+import { SkillType } from "#lib/enums/SkillType.ts";
+import { SKILL_ICONS } from "#lib/objects/SkillIcons.ts";
+import type { SkillInfo, ToolInfo } from "#lib/types/ItemInfo.ts";
+import { TOOL_ICONS } from "#lib/objects/ToolIcons.ts";
 
 export class DamageCalculator {
     // Attributes

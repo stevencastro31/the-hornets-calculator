@@ -1,9 +1,9 @@
 <script lang="ts">
     import StatLabel from "../stats/StatLabel.svelte";
-    import { UserLoadout } from "$lib/class/UserLoadout.svelte";
-    import type { DamageCalculator } from "$lib/class/DamageCalculator.svelte";
+    import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
+    import type { DamageCalculator } from "#lib/class/DamageCalculator.svelte.ts";
     import SkillStatLabel from "../stats/SkillStatLabel.svelte";
-    import { CrestType } from "$lib/enums/CrestType";
+    import { CrestType } from "#lib/enums/CrestType.ts";
 
     let { data } : { data: UserLoadout } = $props();
     let calculator: DamageCalculator = $derived(data.damageCalculator);

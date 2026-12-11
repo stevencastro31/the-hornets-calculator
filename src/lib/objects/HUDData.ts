@@ -1,6 +1,6 @@
 import { CrestType } from "../enums/CrestType";
-import type { HUDInfo } from "$lib/types/HUDInfo";
-import { HUDState } from "$lib/types/HUDState";
+import type { HUDInfo } from "#lib/types/HUDInfo.ts";
+import { HUDState } from "#lib/types/HUDState.ts";
 
 export const HUD_DATA: Record<CrestType, Partial<Record<HUDState, HUDInfo>>> = {
     [CrestType.Architect]: {

@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { ToolType } from "$lib/enums/ToolType";
-    import { UserLoadout } from "$lib/class/UserLoadout.svelte";
-    import { CrestType } from "$lib/enums/CrestType";
+    import { ToolType } from "#lib/enums/ToolType.ts";
+    import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
+    import { CrestType } from "#lib/enums/CrestType.ts";
 
     let { loadout }: { loadout: UserLoadout} = $props();
     let silkBarCount = $derived(loadout.crest === CrestType.Cursed ? 3 : (loadout.HasTool(ToolType.SpoolExtender) ? 21 : 18));

@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { SortByType } from "$lib/enums/SortByType";
-    import { EnemiesSectionState } from "$lib/class/EnemiesSectionState.svelte";
+    import { SortByType } from "#lib/enums/SortByType.ts";
+    import { EnemiesSectionState } from "#lib/class/EnemiesSectionState.svelte.ts";
 
     let { state: sectionState, text, modes }: { state: EnemiesSectionState, text: string, modes: SortByType[] } = $props();
     let isAscending = $state(false);

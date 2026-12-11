@@ -1,14 +1,14 @@
 <script lang="ts">
-    import { LOADOUT_TAB_ICONS } from "$lib/objects/LoadoutTabIcons";
-    import { LoadoutTabType } from "$lib/enums/LoadoutTabType";
-    import { UserLoadout } from "$lib/class/UserLoadout.svelte";
+    import { LOADOUT_TAB_ICONS } from "#lib/objects/LoadoutTabIcons.ts";
+    import { LoadoutTabType } from "#lib/enums/LoadoutTabType.ts";
+    import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
 
     import ToolTab from "./ToolTab.svelte";
     import CrestTab from "./CrestTab.svelte";
     import SkillTab from "./SkillTab.svelte";
     import NeedleTab from "./NeedleTab.svelte";
-    import type { LoadoutTabMenuState } from "$lib/class/LoadoutTabMenuState.svelte";
-    import { SlotType } from "$lib/enums/SlotType";
+    import type { LoadoutTabMenuState } from "#lib/class/LoadoutTabMenuState.svelte.ts";
+    import { SlotType } from "#lib/enums/SlotType.ts";
 
     let { data } : { data: UserLoadout } = $props();
     let loadoutTabMenuState: LoadoutTabMenuState = $derived(data.loadoutTabMenuState);

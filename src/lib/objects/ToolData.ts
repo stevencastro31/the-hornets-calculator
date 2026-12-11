@@ -1,5 +1,5 @@
-import { ToolType } from "$lib/enums/ToolType"
-import type { ToolInfo } from "$lib/types/ItemInfo"
+import { ToolType } from "#lib/enums/ToolType.ts"
+import type { ToolInfo } from "#lib/types/ItemInfo.ts"
 
 export const TOOL_DATA: Record<ToolType, ToolInfo> = {
     [ToolType.DruidsEye]: {

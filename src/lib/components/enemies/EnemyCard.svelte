@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { EnemyInfo } from "$lib/types/EnemyInfo";
+    import type { EnemyInfo } from "#lib/types/EnemyInfo.ts";
 
     let { info, threaded = false}: {info: EnemyInfo, threaded?: boolean} = $props();
     let iconPath = $derived("assets/enemies/" + info.icon);

@@ -1,4 +1,4 @@
-import type { NeedleInfo } from "$lib/types/ItemInfo";
+import type { NeedleInfo } from "#lib/types/ItemInfo.ts";
 import { NeedleType } from "../enums/NeedleType";
 
 export const NEEDLE_DATA: Record<NeedleType, NeedleInfo> = {

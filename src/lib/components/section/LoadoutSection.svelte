@@ -2,7 +2,7 @@
     import SectionHeader from "../common/SectionHeader.svelte";
     import LoadoutTabs from "../loadout/LoadoutTabs.svelte";
     import CrestMenuContainer from "../crest/CrestMenuContainer.svelte";
-    import type { UserLoadout } from "$lib/class/UserLoadout.svelte";
+    import type { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
 
     let { data } : { data: UserLoadout } = $props();
 </script>

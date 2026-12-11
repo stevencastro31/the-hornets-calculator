@@ -1,18 +1,18 @@
 <script lang="ts">
     // @ts-expect-error The package is a JavaScript-only dependency.
     import SvelteCarousel from 'svelte-carousel';
-    import { UserLoadout } from "$lib/class/UserLoadout.svelte";
+    import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
     
-    import { ToolType } from '$lib/enums/ToolType';
+    import { ToolType } from '#lib/enums/ToolType.ts';
 
-    import { TOOLS_BLUE } from "$lib/objects/ToolsBlue";
-    import { TOOLS_YELLOW } from "$lib/objects/ToolsYellow";
+    import { TOOLS_BLUE } from "#lib/objects/ToolsBlue.ts";
+    import { TOOLS_YELLOW } from "#lib/objects/ToolsYellow.ts";
 
     import SlotUI from '../crest/SlotUI.svelte';
-    import { SlotType } from '$lib/enums/SlotType';
-    import { LoadoutTabMenuState } from '$lib/class/LoadoutTabMenuState.svelte';
-    import type { CrestMenuState } from '$lib/class/CrestMenuState.svelte';
-    import { TOOL_DATA } from '$lib/objects/ToolData';
+    import { SlotType } from '#lib/enums/SlotType.ts';
+    import { LoadoutTabMenuState } from '#lib/class/LoadoutTabMenuState.svelte.ts';
+    import type { CrestMenuState } from '#lib/class/CrestMenuState.svelte.ts';
+    import { TOOL_DATA } from '#lib/objects/ToolData.ts';
 
     let { data } : { data: UserLoadout } = $props();
     let toolCarousel: SvelteCarousel;

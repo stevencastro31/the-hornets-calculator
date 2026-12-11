@@ -1,8 +1,8 @@
-import { EnemyType } from "$lib/enums/EnemyType";
-import { ENEMY_DATA } from "$lib/objects/EnemyData";
-import type { EnemyInfo } from "$lib/types/EnemyInfo";
+import { EnemyType } from "#lib/enums/EnemyType.ts";
+import { ENEMY_DATA } from "#lib/objects/EnemyData.ts";
+import type { EnemyInfo } from "#lib/types/EnemyInfo.ts";
 import type { UserLoadout } from "./UserLoadout.svelte";
-import { SortByType } from "$lib/enums/SortByType";
+import { SortByType } from "#lib/enums/SortByType.ts";
 
 export class EnemiesSectionState {
     loadout: UserLoadout;

@@ -1,5 +1,5 @@
 import { UserLoadout } from "./UserLoadout.svelte";
-import type { SlotInfo } from "$lib/types/SlotInfo";
+import type { SlotInfo } from "#lib/types/SlotInfo.ts";
 
 export class CrestMenuState {
     // Attributes

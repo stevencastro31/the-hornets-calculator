@@ -1,4 +1,4 @@
-import { CrestType } from "$lib/enums/CrestType";
+import { CrestType } from "#lib/enums/CrestType.ts";
 
 export const NEEDLE_STRIKE_MULTIPLIER: Record<CrestType, number> = {
     [CrestType.Architect]: 0.6,

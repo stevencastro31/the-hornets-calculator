@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { SkillToolStatInfo } from "$lib/types/SkillToolStatInfo";
+    import type { SkillToolStatInfo } from "#lib/types/SkillToolStatInfo.ts";
     import StatLabel from "./StatLabel.svelte";
 
     let { info }: { info: SkillToolStatInfo } = $props();

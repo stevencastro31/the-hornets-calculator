@@ -1,13 +1,13 @@
 <script lang="ts">
-    import { HUD_DATA } from "$lib/objects/HUDData";
-    import { HUD_UIS } from "$lib/objects/HudUI";
-    import { CrestType } from "$lib/enums/CrestType";
-    import type { HUDInfo } from "$lib/types/HUDInfo";
-    import { HUDState } from "$lib/types/HUDState";
+    import { HUD_DATA } from "#lib/objects/HUDData.ts";
+    import { HUD_UIS } from "#lib/objects/HudUI.ts";
+    import { CrestType } from "#lib/enums/CrestType.ts";
+    import type { HUDInfo } from "#lib/types/HUDInfo.ts";
+    import { HUDState } from "#lib/types/HUDState.ts";
     import MaskSlot from "./MaskSlot.svelte";
-    import { UserLoadout } from "$lib/class/UserLoadout.svelte";
-    import { ToolType } from "$lib/enums/ToolType";
-    import { MaskType } from "$lib/enums/MaskType";
+    import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
+    import { ToolType } from "#lib/enums/ToolType.ts";
+    import { MaskType } from "#lib/enums/MaskType.ts";
     import SpoolHUD from "./SpoolHUD.svelte";
 
     let { loadout }: { loadout: UserLoadout } = $props();

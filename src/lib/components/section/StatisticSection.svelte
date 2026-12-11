@@ -4,7 +4,7 @@
     import NeedleStatSection from "./NeedleStatSection.svelte";
     import SkillToolStatSection from "./SkillToolStatSection.svelte";
 
-    import { UserLoadout } from "$lib/class/UserLoadout.svelte";
+    import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
 
     let { data } : { data: UserLoadout } = $props();
 </script>

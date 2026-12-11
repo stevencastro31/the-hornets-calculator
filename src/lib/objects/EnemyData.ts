@@ -1,6 +1,6 @@
 import data from "./enemy.json";
-import { EnemyType } from "$lib/enums/EnemyType";
-import type { EnemyInfo } from "$lib/types/EnemyInfo";
+import { EnemyType } from "#lib/enums/EnemyType.ts";
+import type { EnemyInfo } from "#lib/types/EnemyInfo.ts";
 
 export const ENEMY_DATA: EnemyInfo[] = data.map((item) => {
     let type: EnemyType;

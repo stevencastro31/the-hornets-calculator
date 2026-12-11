@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { UserLoadout } from "$lib/class/UserLoadout.svelte";
+    import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
     import CrestMenu from "./CrestMenu.svelte";
 
     let { data } : { data: UserLoadout } = $props();

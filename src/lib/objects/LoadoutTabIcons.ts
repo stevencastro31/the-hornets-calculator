@@ -1,4 +1,4 @@
-import { LoadoutTabType } from "$lib/enums/LoadoutTabType";
+import { LoadoutTabType } from "#lib/enums/LoadoutTabType.ts";
 
 const base = "assets/menu/";
 

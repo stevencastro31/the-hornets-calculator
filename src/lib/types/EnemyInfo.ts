@@ -1,4 +1,4 @@
-import type { EnemyType } from "$lib/enums/EnemyType";
+import type { EnemyType } from "#lib/enums/EnemyType.ts";
 
 export type EnemyInfo = {
     name: string,

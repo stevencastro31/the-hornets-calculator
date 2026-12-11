@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { CrestType } from "$lib/enums/CrestType";
-    import { CREST_UIS } from "$lib/objects/CrestUI";
+    import { CrestType } from "#lib/enums/CrestType.ts";
+    import { CREST_UIS } from "#lib/objects/CrestUI.ts";
 
     let { crestType, isSelected = false } : { crestType: CrestType, isSelected?: boolean } = $props();
 </script>

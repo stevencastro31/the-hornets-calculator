@@ -2,11 +2,11 @@
     import CheckBox from "../common/CheckBox.svelte";
     import SectionHeader from "../common/SectionHeader.svelte";
     import SearchBar from "../enemies/SearchBar.svelte";
-    import { UserLoadout } from "$lib/class/UserLoadout.svelte";
-    import type { EnemiesSectionState } from "$lib/class/EnemiesSectionState.svelte";
+    import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
+    import type { EnemiesSectionState } from "#lib/class/EnemiesSectionState.svelte.ts";
     import EnemyCard from "../enemies/EnemyCard.svelte";
     import SortToggleButton from "../enemies/SortToggleButton.svelte";
-    import { SortByType } from "$lib/enums/SortByType";
+    import { SortByType } from "#lib/enums/SortByType.ts";
 
     let { data } : { data: UserLoadout } = $props();
     let enemySectionState: EnemiesSectionState = $derived(data.enemiesSectionState);

@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { UserLoadout } from "$lib/class/UserLoadout.svelte";
-    import { CrestType } from "$lib/enums/CrestType";
-    import { CREST_DATA } from "$lib/objects/CrestData";
+    import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
+    import { CrestType } from "#lib/enums/CrestType.ts";
+    import { CREST_DATA } from "#lib/objects/CrestData.ts";
     import CrestSlot from "../crest/CrestSlot.svelte";
 
     let { data } : { data: UserLoadout } = $props();
