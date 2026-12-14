@@ -23,7 +23,7 @@
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 
-<div class="flex w-fit h-fit px-12 py-12" onclick={(e) => { SelectCrestSlot(e, 0, -1); }} >
+<div class="flex w-fit h-fit px-8 py-8" onclick={(e) => { SelectCrestSlot(e, 0, -1); }} >
     <!-- Vesticrest -->
     <div class="relative w-76 h-152 aspect-76/152">
 
@@ -44,6 +44,7 @@
                         skillType={slotInfo.skillType}
                         isVenom={data.HasTool(ToolType.PollipPouch)}
                         isGlow={slotInfo.type === data.loadoutTabMenuState.activeToolPageType}
+                        slotVisible={slotInfo.slotVisible}
                     />
                 </div>
             {/each}
@@ -73,6 +74,7 @@
                     skillType={slotInfo.skillType}
                     isVenom={data.HasTool(ToolType.PollipPouch)}
                     isGlow={slotInfo.type === data.loadoutTabMenuState.activeToolPageType}
+                    slotVisible={slotInfo.slotVisible}
                 />
             </div>
         {/each}

@@ -6,6 +6,8 @@ export enum CrestType {
     Hunter3,
     Hunter4,
     Reaper,
+    Seafarer,
+    Seafarer2,
     Shaman,
     Wanderer,
     Witch,

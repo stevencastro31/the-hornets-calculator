@@ -5,14 +5,14 @@
     import CrestSlot from "../crest/CrestSlot.svelte";
 
     let { data } : { data: UserLoadout } = $props();
-    let crests = [CrestType.Architect, CrestType.Beast, CrestType.Cursed, CrestType.Hunter2, CrestType.Hunter3, CrestType.Hunter4, CrestType.Reaper, CrestType.Shaman, CrestType.Wanderer, CrestType.Witch];
+    let crests = [CrestType.Architect, CrestType.Beast, CrestType.Cursed, CrestType.Hunter2, CrestType.Hunter3, CrestType.Hunter4, CrestType.Reaper, CrestType.Seafarer, CrestType.Seafarer2, CrestType.Shaman, CrestType.Wanderer, CrestType.Witch];
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 
 <div class="w-full">
-    <div class="page md:px-8">
+    <div class="page md:px-4">
         <img src="assets/menu/crest_heading.png" class="header" alt="header" draggable="false"/>
         <div class="flex flex-wrap flex-row place-content-center">
         {#each crests as crestType (crestType)}

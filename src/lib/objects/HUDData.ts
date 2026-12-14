@@ -28,6 +28,13 @@ export const HUD_DATA: Record<CrestType, Partial<Record<HUDState, HUDInfo>>> = {
         [HUDState.INACTIVE]: { top: 6.5, left: 9.25, scale: 108 },
         [HUDState.ACTIVE]: { top: 3.75, left: 8, scale: 110 }
     },
+    [CrestType.Seafarer]: {
+        [HUDState.INACTIVE]: { top: 0.5, left: -0.5, scale: 68 }
+    },
+    [CrestType.Seafarer2]: {
+        [HUDState.INACTIVE]: { top: 0.5, left: -0.5, scale: 68 },
+        [HUDState.ACTIVE]: { top: 0.5, left: -0.5, scale: 68 },
+    },
     [CrestType.Shaman]: {
         [HUDState.INACTIVE]: { top: 0.5, left: -0.5, scale: 68 }
     },

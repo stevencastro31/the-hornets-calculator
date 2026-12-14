@@ -14,4 +14,5 @@ export const TOOLS_YELLOW: ToolType[] = [
     ToolType.SpiderStrings,
     ToolType.SilkspeedAnklets,
     ToolType.ThiefsMark,
+    ToolType.Trextant,
 ] as const;

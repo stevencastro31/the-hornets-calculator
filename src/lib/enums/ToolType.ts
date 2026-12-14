@@ -23,6 +23,8 @@ export enum ToolType {
     WispfireLantern,
     EggOfFlealia,
     PinBadge,
+    SaltSatchel,
+    DeepPearl,
 
     // Red Tools
     StraightPin,
@@ -49,6 +51,8 @@ export enum ToolType {
     FleaBrew,
     PlasmiumPhial,
     NeedlePhial,
+    Saltpillo,
+    Linecaster,
 
     // Yellow Tools
     Compass,
@@ -64,6 +68,7 @@ export enum ToolType {
     SpiderStrings,
     SilkspeedAnklets,
     ThiefsMark,
+    Trextant,
 };
 
 

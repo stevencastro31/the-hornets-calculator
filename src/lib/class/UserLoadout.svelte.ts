@@ -87,6 +87,7 @@ export class UserLoadout {
         // equip new tool
         if (this.crestMenuState.activeSlot) {
             this.crestMenuState.activeSlot.toolType = type;
+            this.crestMenuState.activeSlot.slotVisible = true;
             this.equippedTools.add(type);
 
             if (this.crestMenuState.activeSlot?.type === SlotType.Attack)
@@ -112,6 +113,7 @@ export class UserLoadout {
         // equip new skill
         if (this.crestMenuState.activeSlot) {
             this.crestMenuState.activeSlot.skillType = type;
+            this.crestMenuState.activeSlot.slotVisible = true;
             this.equippedSkills.add(type);
 
             if (this.crestMenuState.activeSlot?.type === SlotType.Skill)

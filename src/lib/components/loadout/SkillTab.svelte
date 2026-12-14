@@ -44,6 +44,7 @@
                         isSelected={loadoutTabMenuState.selectedSkill === info.skillType} 
                         isGlow={data.HasSkill(info.skillType)}
                         isDisabled={data.HasSkill(info.skillType)}
+                        slotVisible={true}
                         />
 
                         <!-- Tool Tip Label -->

@@ -4,6 +4,7 @@
     import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
     
     import { ToolType } from '#lib/enums/ToolType.ts';
+    import { SkillType } from '#lib/enums/SkillType.ts';
 
     import { TOOLS_BLUE } from "#lib/objects/ToolsBlue.ts";
     import { TOOLS_YELLOW } from "#lib/objects/ToolsYellow.ts";
@@ -13,12 +14,25 @@
     import { LoadoutTabMenuState } from '#lib/class/LoadoutTabMenuState.svelte.ts';
     import type { CrestMenuState } from '#lib/class/CrestMenuState.svelte.ts';
     import { TOOL_DATA } from '#lib/objects/ToolData.ts';
+    import { SKILL_DATA } from "#lib/objects/SkillData.ts";
 
     let { data } : { data: UserLoadout } = $props();
     let toolCarousel: SvelteCarousel;
 
     let loadoutTabMenuState: LoadoutTabMenuState = $derived(data.loadoutTabMenuState);
     let crestMenuState: CrestMenuState = $derived(data.crestMenuState);
+
+    let skillInfo = $derived(loadoutTabMenuState.skillInfo);
+
+    function HandleSkillClick(e: Event, skillType: SkillType) {
+        if (data.HasSkill(skillType)) return;
+        if (loadoutTabMenuState.selectedSkill === skillType)
+            loadoutTabMenuState.EquipSkill();
+        else
+            loadoutTabMenuState.SelectSkill(skillType);
+        e.stopPropagation();
+    }
+
 
     // modified data needed to change the appearance of the tool tab item to show the direction in which the tool is equipped on the crest board
     let redToolInfo = $derived(loadoutTabMenuState.redToolInfo);
@@ -74,6 +88,7 @@
                             isGlow={data.HasTool(info.toolType)} 
                             isVenom={data.HasTool(ToolType.PollipPouch)}
                             isDisabled={loadoutTabMenuState.IsToolDisabled(info.toolType)}
+                            slotVisible={true}
                             />
                         
                         <!-- Tool Tip Label -->
@@ -84,6 +99,7 @@
             </div>
         </div>
 
+        <!-- Blue Tools -->
         <div class="page">
             <img src="assets/menu/blue_tools_heading.png" class="blue tool header" alt="header" draggable="false"/>
 
@@ -102,6 +118,7 @@
                             isGlow={data.HasTool(toolType)} 
                             isVenom={data.HasTool(ToolType.PollipPouch)}
                             isDisabled={loadoutTabMenuState.IsToolDisabled(toolType)}
+                            slotVisible={true}
                             />
 
                         <!-- Tool Tip Label -->
@@ -112,6 +129,7 @@
             </div>
         </div>
 
+        <!-- Yellow Tools -->
         <div class="page">
             <img src="assets/menu/yellow_tools_heading.png" class="yellow tool header" alt="header" draggable="false"/>
 
@@ -129,10 +147,40 @@
                             isGlow={data.HasTool(toolType)} 
                             isVenom={data.HasTool(ToolType.PollipPouch)}
                             isDisabled={loadoutTabMenuState.IsToolDisabled(toolType)}
+                            slotVisible={true}
                             />
 
                         <!-- Tool Tip Label -->
                         <span class="absolute -top-18 left-16 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 tool-tip transition-all">{TOOL_DATA[toolType].name}</span>
+                    </div>
+                </div>
+            {/each}
+            </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="page md:px-8">
+            <img src="assets/menu/silk_skill_heading.png" class="header" alt="header" draggable="false"/>
+
+            <div class="tools-container">
+            {#each skillInfo as info (info.skillType)}
+                <div class="w-20 h-22 m-3 my-2 group" onclick={ (e) => { 
+                        if (crestMenuState.activeSlot?.type === SlotType.Skill)
+                            HandleSkillClick(e, info.skillType )
+                    }}>
+                    <div class="origin-top-left scale-60">
+                        <SlotUI 
+                            slotType={SlotType.Skill} 
+                            slotDirection={info.direction} 
+                            skillType={info.skillType} 
+                            isSelected={loadoutTabMenuState.selectedSkill === info.skillType} 
+                            isGlow={data.HasSkill(info.skillType)}
+                            isDisabled={data.HasSkill(info.skillType)}
+                            slotVisible={true}
+                            />
+
+                            <!-- Tool Tip Label -->
+                            <span class="absolute -top-18 left-16 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 tool-tip transition-all">{SKILL_DATA[info.skillType].name}</span>
                     </div>
                 </div>
             {/each}
@@ -152,8 +200,10 @@
         place-items: center;
         flex-shrink: 0;
         width: 100%;
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+        grid-row: 1;
+        grid-column: 1;
     }
 
     .header {

@@ -14,7 +14,7 @@
     import { TOOLS_BLUE } from "#lib/objects/ToolsBlue.ts";
     import { TOOLS_YELLOW } from "#lib/objects/ToolsYellow.ts";
 
-    let { slotType, slotDirection = SlotDirection.Center, iconVisible = true, slotVisible = true, skillType, toolType, isVenom = false, isSelected = false, isGlow = false, isDisabled = false }: { 
+    let { slotType, slotDirection = SlotDirection.Center, iconVisible = true, slotVisible = false, skillType, toolType, isVenom = false, isSelected = false, isGlow = false, isDisabled = false }: { 
         slotType: SlotType, 
         slotDirection?: SlotDirection,
         iconVisible?: boolean, 

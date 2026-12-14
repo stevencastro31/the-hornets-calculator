@@ -28,7 +28,9 @@ export const TOOL_ICONS: Record<ToolType, string> = {
     [ToolType.Longclaw]: base + bluePath + "21_longclaw.png", 
     [ToolType.WispfireLantern]: base + bluePath + "22_wispfire_lantern.png", 
     [ToolType.EggOfFlealia]: base + bluePath + "23_egg_of_flealia.png", 
-    [ToolType.PinBadge]: base + bluePath + "24_pin_badge.png", 
+    [ToolType.PinBadge]: base + bluePath + "24_pin_badge.png",
+    [ToolType.SaltSatchel]: base + bluePath + "25_salt_satchel.png",
+    [ToolType.DeepPearl]: base + bluePath + "26_deep_pearl.png",
 
     [ToolType.StraightPin]: base + redPath + "01_straight_pin.png", 
     [ToolType.ThreefoldPin]: base + redPath + "02_threefold_pin.png", 
@@ -54,6 +56,8 @@ export const TOOL_ICONS: Record<ToolType, string> = {
     [ToolType.FleaBrew]: base + redPath + "22_flea_brew.png", 
     [ToolType.PlasmiumPhial]: base + redPath + "23_plasmium_phial.png", 
     [ToolType.NeedlePhial]: base + redPath + "24_needle_phial.png", 
+    [ToolType.Saltpillo]: base + redPath + "25_saltpillo.png", 
+    [ToolType.Linecaster]: base + redPath + "26_linecaster.png", 
 
     [ToolType.Compass]: base + yellowPath + "01_compass.png", 
     [ToolType.ShardPendant]: base + yellowPath + "02_shard_pendant.png", 
@@ -68,4 +72,5 @@ export const TOOL_ICONS: Record<ToolType, string> = {
     [ToolType.SpiderStrings]: base + yellowPath + "11_spider_strings.png", 
     [ToolType.SilkspeedAnklets]: base + yellowPath + "12_silkspeed_anklets.png", 
     [ToolType.ThiefsMark]: base + yellowPath + "13_thiefs_mark.png", 
+    [ToolType.Trextant]: base + yellowPath + "14_trextant.png", 
 };

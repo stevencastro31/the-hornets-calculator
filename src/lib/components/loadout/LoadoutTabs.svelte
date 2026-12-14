@@ -17,21 +17,21 @@
     let tabItems = [
         { label: "Tools", value: LoadoutTabType.Tools, component: ToolTab }, 
         { label: "Crests", value: LoadoutTabType.Crests, component: CrestTab }, 
-        { label: "Skills", value: LoadoutTabType.Skills, component: SkillTab },
+        // { label: "Skills", value: LoadoutTabType.Skills, component: SkillTab },  // merged with Tools Tab
         { label: "Needles", value: LoadoutTabType.Needles, component: NeedleTab },
     ];
 
     let previousToolPageType: SlotType | undefined = $state();
     const handleClick = (tabValue: string | number) => () => {
         activeTabValue = tabValue as number;
-        if (loadoutTabMenuState.activeToolPageType >= 0 && loadoutTabMenuState.activeToolPageType < 3)    // store tool state
-            previousToolPageType = loadoutTabMenuState.activeToolPageType;
-        if (tabValue === LoadoutTabType.Skills)
-            loadoutTabMenuState.activeToolPageType = SlotType.Skill;
-        else if (tabValue === LoadoutTabType.Tools)
-            loadoutTabMenuState.activeToolPageType = previousToolPageType!;
-        else
-            loadoutTabMenuState.activeToolPageType = -1;
+        // if (loadoutTabMenuState.activeToolPageType >= 0 && loadoutTabMenuState.activeToolPageType < 4)    // store tool state
+        //     previousToolPageType = loadoutTabMenuState.activeToolPageType;
+        // if (tabValue === LoadoutTabType.Skills)
+        //     loadoutTabMenuState.activeToolPageType = SlotType.Skill;
+        // else if (tabValue === LoadoutTabType.Tools)
+        //     loadoutTabMenuState.activeToolPageType = previousToolPageType!;
+        // else
+        //     loadoutTabMenuState.activeToolPageType = -1;
     };
 </script>
 
@@ -43,8 +43,16 @@
     {#each tabItems as tab, index (index)}
         <li class="m-2 2xl:ml-0 2xl:mb-0" >
             <div class="border border-gray-400 hover:border-white transition-colors duration-250 rounded-xl 2xl:rounded-b-none flex p-2 flex-row place-items-center" class:border-white={activeTabValue === tab.value} onclick={handleClick(tab.value)} >
-                <img class="size-8 md:size-10" src={`${LOADOUT_TAB_ICONS[tab.value]}`} alt="tab icon" draggable="false"/>
-                <p class="px-2 text-lg lg:text-xl">{tab.label}</p>
+
+                <!-- handle a special case (combined tool and skill tab together) (this is to show 2 icons) -->
+                {#if tab.value == LoadoutTabType.Tools}
+                    <img class="size-8 md:size-10" src={`${LOADOUT_TAB_ICONS[tab.value]}`} alt="tab icon" draggable="false"/>
+                    <p class="px-2 text-lg lg:text-xl">{tab.label} & Skills</p>
+                    <img class="size-8 md:size-10" src={`${LOADOUT_TAB_ICONS[LoadoutTabType.Skills]}`} alt="tab icon" draggable="false"/>
+                {:else}
+                    <img class="size-8 md:size-10" src={`${LOADOUT_TAB_ICONS[tab.value]}`} alt="tab icon" draggable="false"/>
+                    <p class="px-2 text-lg lg:text-xl pr-6">{tab.label}</p>
+                {/if}
             </div>  
         </li>
     {/each}

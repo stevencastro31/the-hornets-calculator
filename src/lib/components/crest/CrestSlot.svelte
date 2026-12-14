@@ -6,7 +6,9 @@
 </script>
 
 <div class="h-36 w-32 m-2 relative">
-    <img src={CREST_UIS[crestType]} alt="crest" class="h-full w-full brightness-80" draggable="false"/>
+    <img src={CREST_UIS[crestType]} alt="crest" class="h-full w-full" class:brightness-60={!isSelected} class:brightness-100={isSelected} draggable="false"/>
+
+
 
     {#if isSelected}
         <div class="absolute -top-4 -left-4 z-10">

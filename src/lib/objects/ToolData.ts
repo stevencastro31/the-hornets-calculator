@@ -117,6 +117,16 @@ export const TOOL_DATA: Record<ToolType, ToolInfo> = {
         hits: 0,
         name: "Pin Badge"
     },
+    [ToolType.SaltSatchel]: {
+        damage: [],
+        hits: 0,
+        name: "Salt Satchel"
+    },
+    [ToolType.DeepPearl]: {
+        damage: [],
+        hits: 0,
+        name: "Deep Pearl"
+    },
 
     [ToolType.StraightPin]: {
         damage: [5,	8,	11,	14,	17],
@@ -238,6 +248,16 @@ export const TOOL_DATA: Record<ToolType, ToolInfo> = {
         hits: 1,
         name: "Needle Phial"
     },
+    [ToolType.Saltpillo]: {
+        damage: [],
+        hits: 0,
+        name: "Saltpillo"
+    },
+    [ToolType.Linecaster]: {
+        damage: [],
+        hits: 0,
+        name: "Linecaster"
+    },
 
     [ToolType.Compass]: {
         damage: [],
@@ -303,5 +323,10 @@ export const TOOL_DATA: Record<ToolType, ToolInfo> = {
         damage: [],
         hits: 0,
         name: "Thief's Mark"
+    },
+    [ToolType.Trextant]: {
+        damage: [],
+        hits: 0,
+        name: "Trextant"
     }
 }

@@ -25,5 +25,7 @@ export const TOOLS_RED: ToolType[] = [
     ToolType.FleaBrew,
     ToolType.PlasmiumPhial,
     ToolType.NeedlePhial,
+    ToolType.Saltpillo,
+    ToolType.Linecaster,
 ] as const;
 

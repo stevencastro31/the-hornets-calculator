@@ -24,4 +24,6 @@ export const TOOLS_BLUE: ToolType[] = [
     ToolType.WispfireLantern,
     ToolType.EggOfFlealia,
     ToolType.PinBadge,
+    ToolType.SaltSatchel,
+    ToolType.DeepPearl,
 ] as const;
