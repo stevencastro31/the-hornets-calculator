@@ -15,6 +15,7 @@
     import type { CrestMenuState } from '#lib/class/CrestMenuState.svelte.ts';
     import { TOOL_DATA } from '#lib/objects/ToolData.ts';
     import { SKILL_DATA } from "#lib/objects/SkillData.ts";
+    import LoadoutItemToolTip from '../common/LoadoutItemToolTip.svelte';
 
     let { data } : { data: UserLoadout } = $props();
     let toolCarousel: SvelteCarousel;
@@ -92,7 +93,9 @@
                             />
                         
                         <!-- Tool Tip Label -->
-                        <span class="absolute -top-18 left-16 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 tool-tip transition-all">{TOOL_DATA[info.toolType].name}</span>
+                        <span class="absolute -top-18 left-16 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 transition-all">
+                            <LoadoutItemToolTip text={TOOL_DATA[info.toolType].name} dlc={TOOL_DATA[info.toolType].dlc}/>
+                        </span>
                     </div>
                 </div>
             {/each}
@@ -122,7 +125,9 @@
                             />
 
                         <!-- Tool Tip Label -->
-                        <span class="absolute -top-18 left-16 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 tool-tip transition-all">{TOOL_DATA[toolType].name}</span>
+                        <span class="absolute -top-18 left-16 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 transition-all">
+                            <LoadoutItemToolTip text={TOOL_DATA[toolType].name} dlc={TOOL_DATA[toolType].dlc}/>
+                        </span>
                     </div>
                 </div>
             {/each}
@@ -151,7 +156,9 @@
                             />
 
                         <!-- Tool Tip Label -->
-                        <span class="absolute -top-18 left-16 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 tool-tip transition-all">{TOOL_DATA[toolType].name}</span>
+                        <span class="absolute -top-18 left-16 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 transition-all">
+                            <LoadoutItemToolTip text={TOOL_DATA[toolType].name} dlc={TOOL_DATA[toolType].dlc}/>
+                        </span>
                     </div>
                 </div>
             {/each}
@@ -180,7 +187,9 @@
                             />
 
                             <!-- Tool Tip Label -->
-                            <span class="absolute -top-18 left-16 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 tool-tip transition-all">{SKILL_DATA[info.skillType].name}</span>
+                            <span class="absolute -top-18 left-16 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 transition-all">
+                                <LoadoutItemToolTip text={SKILL_DATA[info.skillType].name}/>
+                            </span>
                     </div>
                 </div>
             {/each}
@@ -229,17 +238,5 @@
         flex-wrap: wrap; 
         width: 95%; 
         place-content: center;
-    }
-
-    .tool-tip {
-        background-color: #030712;
-        border: 1px solid white;
-        border-radius: 1rem;
-        padding: 0.75rem;
-        width: max-content;
-        font-size: 1.5rem;
-        text-align: center;
-        white-space: nowrap;
-        font-weight: 500; 
     }
 </style>

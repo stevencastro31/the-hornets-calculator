@@ -3,6 +3,7 @@
     import { CrestType } from "#lib/enums/CrestType.ts";
     import { CREST_DATA } from "#lib/objects/CrestData.ts";
     import CrestSlot from "../crest/CrestSlot.svelte";
+    import LoadoutItemToolTip from "../common/LoadoutItemToolTip.svelte";
 
     let { data } : { data: UserLoadout } = $props();
     let crests = [CrestType.Architect, CrestType.Beast, CrestType.Cursed, CrestType.Hunter2, CrestType.Hunter3, CrestType.Hunter4, CrestType.Reaper, CrestType.Seafarer, CrestType.Seafarer2, CrestType.Shaman, CrestType.Wanderer, CrestType.Witch];
@@ -20,8 +21,10 @@
                 <CrestSlot crestType={crestType} isSelected={crestType === data.crest}/>
 
                 <!-- Tool Tip Label -->
-                <span class="absolute -top-12 left-18 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 tool-tip transition-all">{CREST_DATA[crestType].name} Crest</span>
-            </div>
+                <span class="absolute -top-12 left-18 -translate-x-1/2 z-10 scale-0 group-hover:scale-100 transition-all tool-tip">
+                    <LoadoutItemToolTip text={`${CREST_DATA[crestType].name} Crest`} dlc={CREST_DATA[crestType].dlc}/>
+                </span>
+            </div>  
         {/each}
         </div>
 
@@ -43,18 +46,12 @@
         width: 100%;
     }
 
-    .tool-tip {
-        background-color: #030712;
-        border: 1px solid white;
-        border-radius: 1rem;
-        padding-top: 0.75rem;
-        padding-bottom: 0.75rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
+    :global(.tool-tip .tool-tip)  {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
         width: max-content;
         font-size: 1rem;
-        text-align: center;
-        white-space: nowrap;
-        font-weight: 500; 
     }
 </style>

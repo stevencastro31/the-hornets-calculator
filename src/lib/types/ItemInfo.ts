@@ -10,7 +10,8 @@ export type NeedleInfo = {
 };
 
 export type ToolInfo = {
-    damage: Array<number>,  // damage ordered base on nail level
-    hits: number, 
+    damage: Array<number>,      // damage ordered base on nail level
+    hits: Array<number>, 
     name: string,
+    dlc?: string,
 }

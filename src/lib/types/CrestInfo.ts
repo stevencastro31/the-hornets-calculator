@@ -8,4 +8,5 @@ export type CrestInfo = {
     slots: SlotInfo[],
     swingSpeed: number,     // duration in seconds to reach 10 hits at base.
     swingSpeedBrew: number, // duration in seconds to reach 10 hits w/ flea brew.
+    dlc?: string,
 };

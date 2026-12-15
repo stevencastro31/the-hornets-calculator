@@ -142,12 +142,13 @@ export class DamageCalculator {
             if (!TOOLS_WITH_DAMAGE.includes(toolType)) return;
 
             const toolData: ToolInfo = TOOL_DATA[toolType];
-            let subtext = toolData.hits > 1 ? ` (${toolData.hits} HITS)` : "";
+            let subtext = toolData.hits[0] > 1 ? ` (${toolData.hits} HITS)` : "";
 
             if (toolType === ToolType.RosaryCannon) subtext = " (MAX)";
             else if (toolType === ToolType.Flintslate || toolType === ToolType.PollipPouch) subtext = ` (${toolData.hits} TICKS)`;
             else if (toolType === ToolType.FleaBrew) subtext = ` (EMPTY)`;
-            // else if (toolType === ToolType.VoltVesselBola || toolType === ToolType.VoltVesselSpear) subtext = ` (${toolData.hits - 1} ZAPS)`;
+            else if (toolType === ToolType.Saltpillo) subtext = `\n (1 HIT + 7 TICKS)`;
+            else if (toolType === ToolType.VoltVesselBola || toolType === ToolType.VoltVesselSpear) subtext = ` (${toolData.hits - 1} ZAPS)`;
 
             data.push({
                 name: toolData.name,

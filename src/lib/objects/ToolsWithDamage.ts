@@ -31,4 +31,7 @@ export const TOOLS_WITH_DAMAGE: ToolType[] = [
     ToolType.ClawMirrors,
     ToolType.MemoryCrystal,
     ToolType.WispfireLantern,
+    ToolType.Saltpillo,
+    ToolType.Linecaster,
+    ToolType.SaltSatchel,
 ] as const;

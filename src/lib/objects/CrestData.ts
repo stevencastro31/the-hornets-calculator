@@ -124,6 +124,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
         ],
         swingSpeed: 5 ,
         swingSpeedBrew: -1,
+        dlc: "SOS",
     },
     [CrestType.Seafarer2]: {
         name: "Evolved Seafarer",
@@ -140,6 +141,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
         ],
         swingSpeed: 5,
         swingSpeedBrew: -1,
+        dlc: "SOS",
     },
 
     [CrestType.Shaman]: {
