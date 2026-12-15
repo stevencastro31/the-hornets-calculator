@@ -1,10 +1,9 @@
 export function RoundToEven(n: number): number {
-    let rounded = Math.floor(n + 0.5);
-
-    if (rounded % 2 !== 0 && n % 1 === 0.5)
-        rounded++;
-
-    return rounded;
+    const floor = Math.floor(n);
+    const fraction = n - floor;
+    if (fraction < 0.5) return floor;
+    if (fraction > 0.5) return floor + 1;
+    return floor % 2 === 0 ? floor : floor + 1;
 }
 
 import { mount, unmount, type Component } from "svelte";

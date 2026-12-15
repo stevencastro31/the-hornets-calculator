@@ -44,7 +44,7 @@ export class UserLoadout {
     equippedSkills: SvelteSet<SkillType> = new SvelteSet();
     damageCalculator: DamageCalculator = new DamageCalculator(this);
 
-    private activeCrests = [CrestType.Beast, CrestType.Hunter3, CrestType.Hunter4, CrestType.Reaper, CrestType.Wanderer];
+    private activeCrests = [CrestType.Beast, CrestType.Hunter3, CrestType.Hunter4, CrestType.Reaper, CrestType.Wanderer, CrestType.Seafarer2];
 
     // Constructors
     constructor() { }
@@ -54,6 +54,7 @@ export class UserLoadout {
         this.crest = type; 
         this.crestInfo = CREST_DATA[this.crest];
         this.vesticrestInfo = CREST_DATA[CrestType.Vesti];
+        this.loadoutTabMenuState.ResetLoadoutItemDirection();
         this.equippedSkills.clear();
         this.equippedTools.clear();
         this.loadoutTabMenuState.disabledTools.clear();

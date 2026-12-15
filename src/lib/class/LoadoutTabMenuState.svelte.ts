@@ -7,7 +7,7 @@ import { SlotType } from "#lib/enums/SlotType.ts";
 import { SvelteSet } from "svelte/reactivity";
 
 export class LoadoutTabMenuState {
-    SKIILS = [SkillType.SilkSpear, SkillType.ThreadStorm, SkillType.CrossStitch, SkillType.SharpDart, SkillType.RuneRage, SkillType.PaleNails];
+    SKILLS = [SkillType.SilkSpear, SkillType.ThreadStorm, SkillType.CrossStitch, SkillType.SharpDart, SkillType.RuneRage, SkillType.PaleNails];
 
     // Attributes
     loadout: UserLoadout;
@@ -17,7 +17,7 @@ export class LoadoutTabMenuState {
 
     // used to display direction on equipped red tools & skills
     redToolInfo: Array<unknown> = $state(TOOLS_RED.map(tool => ({ toolType: tool, direction: SlotDirection.Center })));  
-    skillInfo: Array<unknown> = $state(this.SKIILS.map(skill => ({ skillType: skill, direction: SlotDirection.Center })));
+    skillInfo: Array<unknown> = $state(this.SKILLS.map(skill => ({ skillType: skill, direction: SlotDirection.Center })));
 
     activeToolPageType: SlotType | number = $state(SlotType.Attack);
 
@@ -68,11 +68,21 @@ export class LoadoutTabMenuState {
     }
 
     SetRedToolDirection(type: ToolType, direction: SlotDirection) {
-        this.redToolInfo[type - 23].direction = direction;
+        this.redToolInfo[type - 25].direction = direction;
     }
 
     SetSkillDirection(type: SkillType, direction: SlotDirection) {
         this.skillInfo[type].direction = direction;
+    }
+
+    ResetLoadoutItemDirection() {
+        this.loadout.equippedTools.forEach(tool => {
+            if (TOOLS_RED.includes(tool))
+                this.SetRedToolDirection(tool, SlotDirection.Center);
+        });
+        this.loadout.equippedSkills.forEach(skill => {
+            this.SetSkillDirection(skill, SlotDirection.Center);
+        });
     }
 
     UpdateToolSelection() {

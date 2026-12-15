@@ -22,10 +22,9 @@ export class DamageCalculator {
     // Needle Damage Stats
     swingSpeed: number;
     base: number;
-    modified: number;
-    modifiedChallenge: number;
+    modifiedDamage: number;
+    maxDamage: number;
     dps: number;
-    needleStrikeDamage: number;
     needleStrikeHits: number;
     totalNeedleStrikeDamage: number;
 
@@ -37,14 +36,15 @@ export class DamageCalculator {
     constructor(loadout: UserLoadout) { 
         this.loadout = loadout;
 
-        this.base = $derived(this.loadout.needleInfo.damage);
-        this.swingSpeed = $derived(this.CalculateSwingSpeed());
-        this.modified = $derived(this.CalculateModifiedNailDamage(true));
-        this.modifiedChallenge = $derived(this.CalculateModifiedNailDamage());
-        this.dps = $derived(this.modified * this.swingSpeed);
-        this.needleStrikeDamage = $derived(this.modified * NEEDLE_STRIKE_MULTIPLIER[this.loadout.crest]);
+        this.base = $derived(this.loadout.needleInfo.damage);                           // base nail damage
+        this.swingSpeed = $derived(this.CalculateSwingSpeed());     
+
+        this.maxDamage = $derived(this.CalculateModifiedNailDamage(this.challenged));   // always include challenge modifier
+        this.modifiedDamage = $derived(this.CalculateModifiedNailDamage());
+        this.dps = $derived(this.modifiedDamage * this.swingSpeed);
+
         this.needleStrikeHits = $derived(NEEDLE_STRIKE_HITS[this.loadout.crest]);
-        this.totalNeedleStrikeDamage = $derived(RoundToEven(this.needleStrikeDamage * this.needleStrikeHits));
+        this.totalNeedleStrikeDamage = $derived(this.CalculateTotalNeedleStrikeDamage());
 
         this.skillDamageInfoDetail = $derived(this.CalculateSpellDamage());
         this.toolDamageInfoDetail = $derived(this.CalculateToolDamage());
@@ -63,18 +63,47 @@ export class DamageCalculator {
         return 10 / hps;
     }
 
-    CalculateModifiedNailDamage(ignoreChallenge: boolean = false) {
+    CalculateModifiedNailDamage(challenge: boolean = false) {
+        return RoundToEven(this.base * this.CalculateDamageModifier({ challenge: challenge }));
+    }
+
+    CalculateModifiedNeedleStrikeDamage(challenge: boolean = false) {
+        const baseNeedleStrikeDmg = this.base * NEEDLE_STRIKE_MULTIPLIER[this.loadout.crest];
+        return RoundToEven(baseNeedleStrikeDmg * this.CalculateDamageModifier({ challenge: challenge, isNeedleStrike: true }));
+    }
+
+    CalculateTotalNeedleStrikeDamage() {
+        const needleStrikeDamage = this.CalculateModifiedNeedleStrikeDamage(false);
+        const needleStrikeDamageChallenge = this.CalculateModifiedNeedleStrikeDamage(true);
+
+        // single hit strikes
+        if (this.needleStrikeHits < 2 ) return this.challenged ? needleStrikeDamageChallenge : needleStrikeDamage;
+
+        // multi hit strikes
+        if (this.challenged)
+            return needleStrikeDamageChallenge + needleStrikeDamage * (this.needleStrikeHits - 1);   // only the first hit procs challenge buff
+        return needleStrikeDamage * this.needleStrikeHits;
+    }
+
+    CalculateDamageModifier({
+        challenge = false,
+        isNeedleStrike = false
+    }: {
+        challenge?: boolean;
+        isNeedleStrike?: boolean;
+    }) {
         let modifier = 1;
 
-        if (!ignoreChallenge)
-            if (this.challenged) modifier += 0.5;
-        if (this.loadout.crest === CrestType.Hunter3 && this.loadout.crestIsActive) modifier += 0.3;
-        if (this.loadout.crest === CrestType.Hunter4 && this.loadout.crestIsActive) modifier += 0.5;
+        if (challenge) modifier += 0.5;
+        if (this.loadout.crest === CrestType.Hunter3 && this.loadout.crestIsActive) modifier += 0.3;    // Focus
+        if (this.loadout.crest === CrestType.Hunter4 && this.loadout.crestIsActive) modifier += 0.5;    // Enhanced Focus
         if (this.loadout.crest === CrestType.Beast && this.loadout.crestIsActive) modifier += 0.25;
+        if (this.loadout.crest === CrestType.Seafarer2 && this.loadout.crestIsActive && !isNeedleStrike) modifier += 1;    // Rend (x3 0.33 dmg)
         if (this.loadout.HasTool(ToolType.BarbedBracelet)) modifier += 0.25;
         if (this.loadout.HasTool(ToolType.Flintslate)) modifier += 0.5;
+        if (this.loadout.HasTool(ToolType.SaltSatchel) && isNeedleStrike) modifier += 0.2;              // Needle Strike Only
 
-        return RoundToEven(this.base * modifier);
+        return modifier;
     }
 
     CalculateSpellDamage() {

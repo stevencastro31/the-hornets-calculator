@@ -19,7 +19,7 @@ export const SKILL_DATA: Record<SkillType, SkillInfo> = {
     },
     [SkillType.SharpDart]: {
     	damage: [17, 31, 45, 59, 73],
-        hits: 1,
+        hits: 4,
         name: " Sharp Dart",
     },
     [SkillType.RuneRage]: {

@@ -14,12 +14,16 @@
     <!-- Base Needle Stats -->
     <div class="w-full flex flex-wrap items-center">
         {#if data.crest === CrestType.Wanderer && data.crestIsActive}
-            <StatLabel label="Max" text={`${(calculator.modifiedChallenge * 3)}`} subtext="DMG (Critical)"/>
+            {#if calculator.challenged}
+                <StatLabel label="Max" text={`${(calculator.maxDamage * 3)}`} subtext="DMG (Critical)"/>
+            {:else}
+                <StatLabel label="Max" text={`${(calculator.modifiedDamage * 3)}`} subtext="DMG (Critical)"/>
+            {/if}
         {:else}
             {#if calculator.challenged}
-                <StatLabel label="Max" text={`${calculator.modifiedChallenge}`} subtext="DMG"/>
+                <StatLabel label="Max" text={`${calculator.maxDamage}`} subtext="DMG"/>
             {:else}
-                <StatLabel label="Max" text={`${calculator.modified}`} subtext="DMG"/>
+                <StatLabel label="Max" text={`${calculator.modifiedDamage}`} subtext="DMG"/>
             {/if}
         {/if}
 
