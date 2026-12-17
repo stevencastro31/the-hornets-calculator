@@ -17,7 +17,7 @@
         <img src="assets/menu/crest_heading.png" class="header" alt="header" draggable="false"/>
         <div class="flex flex-wrap flex-row place-content-center">
         {#each crests as crestType (crestType)}
-            <div class="relative group" onclick={() => { data.SetCrestType(crestType); }}>
+            <div class="relative group clickable" onclick={() => { data.SetCrestType(crestType); }}>
                 <CrestSlot crestType={crestType} isSelected={crestType === data.crest}/>
 
                 <!-- Tool Tip Label -->

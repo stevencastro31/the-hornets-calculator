@@ -8,8 +8,6 @@
 <div class="h-36 w-32 m-2 relative">
     <img src={CREST_UIS[crestType]} alt="crest" class="h-full w-full" class:brightness-60={!isSelected} class:brightness-100={isSelected} draggable="false"/>
 
-
-
     {#if isSelected}
         <div class="absolute -top-4 -left-4 z-10">
             <img src="assets/menu/silksong_cursor.png" alt="slot" class="size-12" draggable="false"/>

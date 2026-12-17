@@ -9,3 +9,12 @@
 body {
   font-family: "Roboto Slab", serif;
 }
+
+.clickable {
+  cursor: pointer;
+  transition: transform 100ms;
+}
+
+.clickable:active {
+  transform: scale(0.95);
+}

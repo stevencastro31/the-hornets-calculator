@@ -41,7 +41,7 @@
 <!-- Tab Buttons -->
 <ul class="flex flex-wrap border-b border-b-white/50 pb-1 2xl:pb-0">
     {#each tabItems as tab, index (index)}
-        <li class="m-2 2xl:ml-0 2xl:mb-0" >
+        <li class="m-2 2xl:ml-0 2xl:mb-0 clickable-tab" >
             <div class="border border-gray-400 hover:border-white transition-colors duration-250 rounded-xl 2xl:rounded-b-none flex p-2 flex-row place-items-center" class:border-white={activeTabValue === tab.value} onclick={handleClick(tab.value)} >
 
                 <!-- handle a special case (combined tool and skill tab together) (this is to show 2 icons) -->
@@ -71,6 +71,16 @@
     img {
         object-fit: contain;
         user-select: none;
+    }
+
+    .clickable-tab {
+        cursor: pointer;
+        transition: transform 100ms;
+    }
+
+    .clickable-tab:active {
+        /* transform: scale(0.95); */
+        transform: translate(8px, 0px);
     }
 </style>
 

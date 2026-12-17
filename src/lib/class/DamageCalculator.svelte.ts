@@ -148,11 +148,11 @@ export class DamageCalculator {
             else if (toolType === ToolType.Flintslate || toolType === ToolType.PollipPouch) subtext = ` (${toolData.hits} TICKS)`;
             else if (toolType === ToolType.FleaBrew) subtext = ` (EMPTY)`;
             else if (toolType === ToolType.Saltpillo) subtext = `\n (1 HIT + 7 TICKS)`;
-            else if (toolType === ToolType.VoltVesselBola || toolType === ToolType.VoltVesselSpear) subtext = ` (${toolData.hits - 1} ZAPS)`;
+            else if (toolType === ToolType.VoltVesselBola || toolType === ToolType.VoltVesselSpear) subtext = ` (${toolData.hits[0] - 1} ZAPS)`;
 
             data.push({
                 name: toolData.name,
-                damage: toolData.damage[this.loadout.needle],   // change to crafting kit level
+                damage: toolData.damage[this.loadout.craftingKitLevel],   // change to crafting kit level
                 subtext: subtext,
                 type: toolType,
                 iconPath: TOOL_ICONS[toolType], 

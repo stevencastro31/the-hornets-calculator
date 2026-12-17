@@ -75,7 +75,7 @@
 
             <div class="tools-container">
             {#each redToolInfo as info (info.toolType)}
-                <div class="relative max-w-20 max-h-22 mx-1 my-1 lg:mx-0.5 items-center group" onclick={ (e) => { 
+                <div class="relative max-w-20 max-h-22 mx-1 my-1 lg:mx-0.5 items-center group clickable" onclick={ (e) => { 
                         if (crestMenuState.activeSlot?.type === SlotType.Attack)
                             HandleToolClick(e, info.toolType )
                     }}>
@@ -108,7 +108,7 @@
             <!-- <div class="tools-container" style={`pointer-events: ${toolTabMenuState.activeToolPageType === SlotType.Defense ? "all" : "none"};`}> -->
             <div class="tools-container">
             {#each TOOLS_BLUE as toolType (toolType)}
-                <div class="w-20 h-22 mx-1 my-1 lg:mx-0.5 group" onclick={ (e) => { 
+                <div class="w-20 h-22 mx-1 my-1 lg:mx-0.5 group clickable" onclick={ (e) => { 
                         if (crestMenuState.activeSlot?.type === SlotType.Defense)
                             HandleToolClick(e, toolType )
                     }}>
@@ -139,7 +139,7 @@
 
             <div class="tools-container">
             {#each TOOLS_YELLOW as toolType (toolType)}
-                <div class="w-20 h-22 mx-2 my-1 group" onclick={ (e) => { 
+                <div class="w-20 h-22 mx-2 my-1 group clickable" onclick={ (e) => { 
                         if (crestMenuState.activeSlot?.type === SlotType.Explore)
                             HandleToolClick(e, toolType )
                     }}>
@@ -170,7 +170,7 @@
 
             <div class="tools-container">
             {#each skillInfo as info (info.skillType)}
-                <div class="w-20 h-22 m-3 my-2 group" onclick={ (e) => { 
+                <div class="w-20 h-22 m-3 my-2 group clickable" onclick={ (e) => { 
                         if (crestMenuState.activeSlot?.type === SlotType.Skill)
                             HandleSkillClick(e, info.skillType )
                     }}>

@@ -18,6 +18,11 @@
         crestMenuState.SelectSlot(id, index);
         e.stopPropagation();
     }
+
+    function UnequipCrestSlot(e: any) {
+        crestMenuState.UnequipSlot();
+        e.stopPropagation();
+    }
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -35,7 +40,7 @@
                     padding-left: ${vesticrestData.padding[3] * 0.25}rem
                 `}/>
             {#each vesticrestData.slots as slotInfo, index (slotInfo.id)} 
-                <div class="absolute" style={`left: ${slotInfo.x * 0.25}rem; top: ${slotInfo.y * 0.25}rem;`} onclick={(e) => { SelectCrestSlot(e, slotInfo.id, index); }}>
+                <div class="absolute clickable" style={`left: ${slotInfo.x * 0.25}rem; top: ${slotInfo.y * 0.25}rem;`} onclick={(e) => { SelectCrestSlot(e, slotInfo.id, index); }} ondblclick={(e) => { UnequipCrestSlot(e); }}>
                     <SlotUI 
                         slotType={slotInfo.type} 
                         slotDirection={slotInfo.direction} 
@@ -65,7 +70,7 @@
                 padding-left: ${crestData.padding[3] * 0.25}rem
             `}/>
         {#each crestData.slots as slotInfo, index (slotInfo.id)} 
-            <div class="absolute" style={`left: ${slotInfo.x * 0.25}rem; top: ${slotInfo.y * 0.25}rem;`} onclick={(e) => { SelectCrestSlot(e, slotInfo.id, index); }}>
+            <div class="absolute clickable" style={`left: ${slotInfo.x * 0.25}rem; top: ${slotInfo.y * 0.25}rem;`} onclick={(e) => { SelectCrestSlot(e, slotInfo.id, index); }} ondblclick={(e) => { UnequipCrestSlot(e); }}>
                 <SlotUI 
                     slotType={slotInfo.type} 
                     slotDirection={slotInfo.direction} 

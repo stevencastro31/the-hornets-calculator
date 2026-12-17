@@ -41,9 +41,13 @@
     <!-- Modifiers -->
     <h2 class="text-4xl py-4 px-2 w-full">Modifiers</h2>
     <div class="flex flex-row flex-wrap gap-2 items-center">
-        <CheckBox bind:checked={calculator.challenged} text="Challenge"/>
+        <div class="clickable">
+            <CheckBox bind:checked={calculator.challenged} text="Challenge"/>
+        </div>
         {#if data.HasCrestActive()}
-            <CheckBox bind:checked={data.crestIsActive} text="Passive"/>
+            <div class="clickable">
+                <CheckBox bind:checked={data.crestIsActive} text="Passive"/>
+            </div>  
         {/if}
     </div>
 </div>

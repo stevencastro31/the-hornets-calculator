@@ -26,4 +26,8 @@ export class CrestMenuState {
         if (previousID !== 0)               // avoid unecessary recalculation
             this.loadout.loadoutTabMenuState.UpdateToolSelection();
     }
+
+    UnequipSlot() {
+        this.loadout.UnequipTool();
+    }
 };

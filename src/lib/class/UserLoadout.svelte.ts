@@ -38,6 +38,7 @@ export class UserLoadout {
     crestInfo: CrestInfo = $state(CREST_DATA[this.crest]);
     vesticrestInfo: CrestInfo = $state(CREST_DATA[CrestType.Vesti]);
     needleInfo: NeedleInfo = $derived(NEEDLE_DATA[this.needle]);
+    craftingKitLevel = $state(0);
 
     // Objects
     equippedTools: SvelteSet<ToolType> = new SvelteSet();
@@ -76,14 +77,7 @@ export class UserLoadout {
         if (this.crestMenuState.selectedSlotID === 0) return;    // ignore if there is no selected crest slot
         if (this.HasTool(type)) return;                          // ignore if the tool is already equipped
 
-         // unequip old tool
-        const oldTool: ToolType | undefined = this.crestMenuState.activeSlot?.toolType;
-        if (oldTool !== undefined && this.HasTool(oldTool)) {
-            this.equippedTools.delete(oldTool);
-
-            if (this.crestMenuState.activeSlot?.type === SlotType.Attack)
-                this.loadoutTabMenuState.SetRedToolDirection(oldTool, SlotDirection.Center);
-        }
+        this.UnequipTool(false);
 
         // equip new tool
         if (this.crestMenuState.activeSlot) {
@@ -93,8 +87,30 @@ export class UserLoadout {
 
             if (this.crestMenuState.activeSlot?.type === SlotType.Attack)
                 this.loadoutTabMenuState.SetRedToolDirection(type, this.crestMenuState.activeSlot.direction ?? SlotDirection.Up);
+
             this.loadoutTabMenuState.UpdateToolSelection();
             this.loadoutTabMenuState.Deselect();
+        }
+    }
+
+    UnequipTool(update: boolean = true) {
+        if (this.crestMenuState.selectedSlotID === 0) return;    // ignore if there is no selected crest slot
+
+        // unequip old tool
+        if (this.crestMenuState.activeSlot) {
+            const oldTool: ToolType | undefined = this.crestMenuState.activeSlot.toolType;
+            if (oldTool !== undefined && this.HasTool(oldTool)) {
+                this.equippedTools.delete(oldTool);
+                if (this.crestMenuState.activeSlot?.type === SlotType.Attack)
+                    this.loadoutTabMenuState.SetRedToolDirection(oldTool, SlotDirection.Center);
+                this.crestMenuState.activeSlot.toolType = undefined;
+                this.crestMenuState.activeSlot.slotVisible = false;
+
+                if (update) {
+                    this.loadoutTabMenuState.UpdateToolSelection();
+                    this.loadoutTabMenuState.Deselect();
+                }
+            }
         }
     }
 
