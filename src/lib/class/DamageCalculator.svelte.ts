@@ -98,7 +98,7 @@ export class DamageCalculator {
         if (this.loadout.crest === CrestType.Hunter3 && this.loadout.crestIsActive) modifier += 0.3;    // Focus
         if (this.loadout.crest === CrestType.Hunter4 && this.loadout.crestIsActive) modifier += 0.5;    // Enhanced Focus
         if (this.loadout.crest === CrestType.Beast && this.loadout.crestIsActive) modifier += 0.25;
-        if (this.loadout.crest === CrestType.Seafarer2 && this.loadout.crestIsActive && !isNeedleStrike) modifier += 1;    // Rend (x3 0.33 dmg)
+        if (this.loadout.crest === CrestType.Seafarer2 && this.loadout.crestIsActive && !isNeedleStrike) modifier += 0.33;    // Rend (x3 0.33 dmg)
         if (this.loadout.HasTool(ToolType.BarbedBracelet)) modifier += 0.25;
         if (this.loadout.HasTool(ToolType.Flintslate)) modifier += 0.5;
         if (this.loadout.HasTool(ToolType.SaltSatchel) && isNeedleStrike) modifier += 0.2;              // Needle Strike Only
@@ -152,7 +152,7 @@ export class DamageCalculator {
 
             data.push({
                 name: toolData.name,
-                damage: toolData.damage[this.loadout.needle],
+                damage: toolData.damage[this.loadout.needle],   // change to crafting kit level
                 subtext: subtext,
                 type: toolType,
                 iconPath: TOOL_ICONS[toolType], 

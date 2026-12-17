@@ -5,10 +5,9 @@
 
     import ToolTab from "./ToolTab.svelte";
     import CrestTab from "./CrestTab.svelte";
-    import SkillTab from "./SkillTab.svelte";
     import NeedleTab from "./NeedleTab.svelte";
     import type { LoadoutTabMenuState } from "#lib/class/LoadoutTabMenuState.svelte.ts";
-    import { SlotType } from "#lib/enums/SlotType.ts";
+    import CraftingKitTab from "./CraftingKitTab.svelte";
 
     let { data } : { data: UserLoadout } = $props();
     let loadoutTabMenuState: LoadoutTabMenuState = $derived(data.loadoutTabMenuState);
@@ -17,11 +16,12 @@
     let tabItems = [
         { label: "Tools", value: LoadoutTabType.Tools, component: ToolTab }, 
         { label: "Crests", value: LoadoutTabType.Crests, component: CrestTab }, 
-        // { label: "Skills", value: LoadoutTabType.Skills, component: SkillTab },  // merged with Tools Tab
+        // { label: "Skills", value: LoadoutTabType.Skills, component: SkillTab },      // merged with Tools Tab
         { label: "Needles", value: LoadoutTabType.Needles, component: NeedleTab },
+        { label: "Crafting Kit", value: LoadoutTabType.Crafting, component: CraftingKitTab },
     ];
 
-    let previousToolPageType: SlotType | undefined = $state();
+    // let previousToolPageType: SlotType | undefined = $state();
     const handleClick = (tabValue: string | number) => () => {
         activeTabValue = tabValue as number;
         // if (loadoutTabMenuState.activeToolPageType >= 0 && loadoutTabMenuState.activeToolPageType < 4)    // store tool state
@@ -39,7 +39,7 @@
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 
 <!-- Tab Buttons -->
-<ul class="flex flex-wrap border-b border-b-white/50 pb-4 2xl:pb-0">
+<ul class="flex flex-wrap border-b border-b-white/50 pb-1 2xl:pb-0">
     {#each tabItems as tab, index (index)}
         <li class="m-2 2xl:ml-0 2xl:mb-0" >
             <div class="border border-gray-400 hover:border-white transition-colors duration-250 rounded-xl 2xl:rounded-b-none flex p-2 flex-row place-items-center" class:border-white={activeTabValue === tab.value} onclick={handleClick(tab.value)} >
@@ -51,7 +51,7 @@
                     <img class="size-8 md:size-10" src={`${LOADOUT_TAB_ICONS[LoadoutTabType.Skills]}`} alt="tab icon" draggable="false"/>
                 {:else}
                     <img class="size-8 md:size-10" src={`${LOADOUT_TAB_ICONS[tab.value]}`} alt="tab icon" draggable="false"/>
-                    <p class="px-2 text-lg lg:text-xl pr-6">{tab.label}</p>
+                    <p class="px-2 text-lg lg:text-xl">{tab.label}</p>
                 {/if}
             </div>  
         </li>

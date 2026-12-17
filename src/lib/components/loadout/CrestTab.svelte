@@ -28,7 +28,7 @@
         {/each}
         </div>
 
-        <!-- maybe add glow -->
+        <!-- maybe add asset glow -->
     </div>
 </div>
 

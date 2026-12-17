@@ -3,4 +3,5 @@ export enum LoadoutTabType {
     Crests,
     Skills,
     Needles,
+    Crafting,
 }

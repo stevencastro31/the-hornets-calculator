@@ -4,8 +4,9 @@ import { SlotType } from "../enums/SlotType";
 import { SlotDirection } from "#lib/enums/SlotDirection.ts";
 
 // padding order: top right bottom left
-
 // stores setting that determines how a crest is constructed visually
+// swing speed is measured by the average time in seconds to do 10 hits
+
 export const CREST_DATA: Record<CrestType, CrestInfo> = {
     [CrestType.Architect]: {
         name: "Architect",
@@ -122,8 +123,8 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
             { id: 6, type: SlotType.Explore, direction: SlotDirection.Center, x: 8, y: 53 },
             { id: 7, type: SlotType.Explore, direction: SlotDirection.Center, x: 100-8, y: 53 },
         ],
-        swingSpeed: 5 ,
-        swingSpeedBrew: -1,
+        swingSpeed: 5,
+        swingSpeedBrew: 4.2,
         dlc: "SOS",
     },
     [CrestType.Seafarer2]: {
@@ -140,7 +141,7 @@ export const CREST_DATA: Record<CrestType, CrestInfo> = {
             { id: 7, type: SlotType.Explore, direction: SlotDirection.Center, x: 100-8, y: 53 },
         ],
         swingSpeed: 5,
-        swingSpeedBrew: -1,
+        swingSpeedBrew: 4.2,
         dlc: "SOS",
     },
 

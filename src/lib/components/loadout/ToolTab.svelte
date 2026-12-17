@@ -34,7 +34,6 @@
         e.stopPropagation();
     }
 
-
     // modified data needed to change the appearance of the tool tab item to show the direction in which the tool is equipped on the crest board
     let redToolInfo = $derived(loadoutTabMenuState.redToolInfo);
 
@@ -76,7 +75,7 @@
 
             <div class="tools-container">
             {#each redToolInfo as info (info.toolType)}
-                <div class="relative max-w-20 max-h-22 m-2 my-1 items-center group" onclick={ (e) => { 
+                <div class="relative max-w-20 max-h-22 mx-1 my-1 lg:mx-0.5 items-center group" onclick={ (e) => { 
                         if (crestMenuState.activeSlot?.type === SlotType.Attack)
                             HandleToolClick(e, info.toolType )
                     }}>
@@ -109,7 +108,7 @@
             <!-- <div class="tools-container" style={`pointer-events: ${toolTabMenuState.activeToolPageType === SlotType.Defense ? "all" : "none"};`}> -->
             <div class="tools-container">
             {#each TOOLS_BLUE as toolType (toolType)}
-                <div class="w-20 h-22 m-2 my-1 group" onclick={ (e) => { 
+                <div class="w-20 h-22 mx-1 my-1 lg:mx-0.5 group" onclick={ (e) => { 
                         if (crestMenuState.activeSlot?.type === SlotType.Defense)
                             HandleToolClick(e, toolType )
                     }}>
@@ -140,7 +139,7 @@
 
             <div class="tools-container">
             {#each TOOLS_YELLOW as toolType (toolType)}
-                <div class="w-20 h-22 m-2 my-1 group" onclick={ (e) => { 
+                <div class="w-20 h-22 mx-2 my-1 group" onclick={ (e) => { 
                         if (crestMenuState.activeSlot?.type === SlotType.Explore)
                             HandleToolClick(e, toolType )
                     }}>
