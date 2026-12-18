@@ -1,7 +1,7 @@
 <script lang="ts">
     import { MaskType } from "#lib/enums/MaskType.ts";
 
-    let { type = MaskType.Mask, isBarbed = false, isVenom = false, index = 0 }: { type?: MaskType, isBarbed?: boolean, isVenom?: boolean, index?: number } = $props();
+    let { type = MaskType.Mask, isBarbed = false, isVenom = false, index = 0, hasShield = false }: { type?: MaskType, isBarbed?: boolean, isVenom?: boolean, index?: number, hasShield?: boolean } = $props();
 </script>
 
 <!-- 8:11 ratio  32:44 -->
@@ -25,6 +25,10 @@
             <img src="assets/hud/mask_plasmium.png" alt="mask" class="plasmium-slot"/>
         {/if}
     {/if}
+
+    {#if hasShield}
+        <img src="assets/hud/deep_pearl_shield.png" alt="mask" class="absolute deep-pearl-shield"/>
+    {/if}
 </div>
 
 <style>
@@ -45,6 +49,7 @@
         height: 80px;
         width: 54px;
         margin-top: 6px;
+        margin-left: 3px;
         user-select: none;
     }
 
@@ -58,5 +63,12 @@
         height: 58px;
         width: 48px;
         user-select: none;
+    }
+
+    .deep-pearl-shield {
+        height: 56px;
+        width: 40px;
+        user-select: none;
+        opacity: 0.8;
     }
 </style>

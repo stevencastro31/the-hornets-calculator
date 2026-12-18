@@ -65,6 +65,13 @@
     // });
 
     /// how about render both versions and just swap visiblity
+
+    let totalMasks = $derived(loadout.HasTool(ToolType.PlasmiumPhial) ? 7 : 6);
+    let hasDeepPearl = $derived(loadout.HasTool(ToolType.DeepPearl));
+    let hasBarbedBracelet = $derived(loadout.HasTool(ToolType.BarbedBracelet));
+    let hasPlasmiumPhial = $derived(loadout.HasTool(ToolType.PlasmiumPhial));
+    let hasFracturedMask = $derived(loadout.HasTool(ToolType.FractuedMask));
+    let hasPollipPouch = $derived(loadout.HasTool(ToolType.PollipPouch))
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -86,7 +93,18 @@
 
     <!-- Masks -->
     <div class="absolute flex flex-row left-40 top-12">
-        {#if loadout.HasTool(ToolType.FractuedMask)}
+
+        {#each { length: totalMasks }, i}
+            {#if hasFracturedMask && i === 0}
+                <MaskSlot type={MaskType.Fractured} index={i}/>
+            {:else if hasPlasmiumPhial && i === 6}
+                <MaskSlot type={MaskType.Plasmium} isVenom={hasPollipPouch} index={i} hasShield={hasDeepPearl && i + 1 === totalMasks}/>
+            {:else}
+                <MaskSlot isBarbed={hasBarbedBracelet} index={i} hasShield={hasDeepPearl && i + 1 === totalMasks}/>
+            {/if}
+        {/each}
+
+        <!-- {#if loadout.HasTool(ToolType.FractuedMask)}
             <MaskSlot type={MaskType.Fractured}/>
         {/if}
         {#each { length: loadout.HasTool(ToolType.FractuedMask) ? 6 : 7 }, i}
@@ -94,7 +112,7 @@
         {/each}
         {#if loadout.HasTool(ToolType.PlasmiumPhial)}
             <MaskSlot type={MaskType.Plasmium} isVenom={loadout.HasTool(ToolType.PollipPouch)}/>
-        {/if}
+        {/if} -->
     </div>
 
     <!-- Spool HUD -->

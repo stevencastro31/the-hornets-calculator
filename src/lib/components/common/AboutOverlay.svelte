@@ -26,10 +26,12 @@
         <h2 class="text-2xl">Assumptions & Limitations</h2>
         <ul>
             <li>All values and calculations are based on the <a href="https://hollowknight.wiki/w/Hollow_Knight_Wiki" class="tl">Hollow Knight Wiki</a>.</li>
-            <li>Enemy damage modifiers are not currently considered in the damage calculations.</li>
+            <li>Enemy damage modifiers are not currently considered in the damage calculations. (maybe in the future)</li>
             <li>DPS calculations do not take challenge modifiers into account.</li>
             <li>Multi-hit skills and tools assume that all subsequent hits are successful.</li>
             <li>Black-Thread filters for units that have modified health during Act 3 only.</li>
+            <li>Swing speed is calculated based on the time it takes for a Crest to land 10 hits.</li>
+            <li>Challenge modifiers only apply to the first hit of multi-hit Needle Strikes.</li>
         </ul>
 
         <!-- Tools & Skills -->
@@ -42,6 +44,10 @@
             <li>Damage over time only displays tick damage. Damage boosts are calculated alongside needle damage.</li>
             <img src="assets/tools/red/20_flintslate.png" alt="volt filament" class="size-8 mx-1"/>
             <img src="assets/tools/blue/05_pollip_pouch.png" alt="volt filament" class="size-8 mx-1"/>
+        </div>
+        <div class="flex flex-row place-items-center">
+            <li>Saltpillo displays the combined damage from both the initial impact and subsequent ticks.</li>
+            <img src="assets/tools/red/25_saltpillo.png" alt="saltpillo" class="size-8 mx-1"/>
         </div>
     </div>
 
