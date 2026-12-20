@@ -6,12 +6,9 @@
 
     import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
     import AboutOverlay from "#lib/components/common/AboutOverlay.svelte";
-    import { CrestType } from "#lib/enums/CrestType.ts";
 
     let loadout: UserLoadout = new UserLoadout();
     let showOverlay: boolean = $state(false);
-
-    loadout.SetCrestType(CrestType.Seafarer2);
 </script>
 
 <div class="font-roboto text-white flex flex-col place-content-center relative" draggable="false">
