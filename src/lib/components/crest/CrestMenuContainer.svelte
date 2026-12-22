@@ -9,7 +9,7 @@
     let crestMenuScale = $state(1);
 
     let isCrestMenuReady = $state(false);
-    const MIN_CREST_MENU_WIDTH = 928;
+    const MIN_CREST_MENU_WIDTH = 928 - 200;
     const MIN_CREST_MENU_HEIGHT = 656 + 36;
 
     $effect(() => {
