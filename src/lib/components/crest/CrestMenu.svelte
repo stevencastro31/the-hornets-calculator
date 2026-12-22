@@ -35,7 +35,7 @@
         {#if data.crest !== CrestType.Cursed}
             <img src={vesticrestUIPath} alt={vesticrestData.name} class="crest" draggable="false" style={`
                     padding-top: ${vesticrestData.padding[0] * 0.25}rem; 
-                    padding-right: ${vesticrestData.padding[1] * 0.25}rem; 
+                    padding-right: ${vesticrestData.padding[1] * 0.25}rem;
                     padding-bottom: ${vesticrestData.padding[2] * 0.25}rem; 
                     padding-left: ${vesticrestData.padding[3] * 0.25}rem
                 `}/>
