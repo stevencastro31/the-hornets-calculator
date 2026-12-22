@@ -17,6 +17,8 @@
     import { SKILL_DATA } from "#lib/objects/SkillData.ts";
     import LoadoutItemToolTip from '../common/LoadoutItemToolTip.svelte';
 
+    import { browser } from '$app/environment';
+
     let { data } : { data: UserLoadout } = $props();
     let toolCarousel: SvelteCarousel;
 
@@ -59,7 +61,9 @@
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 
 <div class="w-full pt-2 pb-8">
-    <SvelteCarousel bind:this={toolCarousel} initialPageIndex={loadoutTabMenuState.activeToolPageType}  on:pageChange={ (event: { detail: number; }) => { 
+
+    {#if browser}
+        <SvelteCarousel bind:this={toolCarousel} initialPageIndex={loadoutTabMenuState.activeToolPageType}  on:pageChange={ (event: { detail: number; }) => { 
             if (event.detail !== null)  // event is called before mount (which sets the current_tool_page_index to null)
                 loadoutTabMenuState.activeToolPageType = event.detail;                  
         }}>
@@ -199,8 +203,8 @@
         <div slot="next" class="arrow-container hidden md:block arrow-container"  draggable="false" onclick={(e) => { HandleArrowClick(e, false); }}>
             <img src="assets/menu/silksong_arrow.png" alt="arrow" class="arrows" draggable="false"/>
         </div>
-
-    </SvelteCarousel>
+        </SvelteCarousel>
+    {/if}
 </div>
 
 <style>

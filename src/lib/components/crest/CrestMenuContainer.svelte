@@ -1,6 +1,8 @@
 <script lang="ts">
     import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
     import CrestMenu from "./CrestMenu.svelte";
+    import { browser } from '$app/env';
+
 
     let { data } : { data: UserLoadout } = $props();
 
@@ -13,6 +15,8 @@
     const MIN_CREST_MENU_HEIGHT = 656 + 36;
 
     $effect(() => {
+        if (!browser) return;
+
         const observer = new ResizeObserver(() => { 
             crestMenuScale = (136/164) * Math.min(crestMenuContainer.clientWidth / MIN_CREST_MENU_WIDTH, 1);
         });

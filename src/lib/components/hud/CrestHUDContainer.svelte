@@ -1,6 +1,7 @@
 <script lang="ts">
     import CrestHUD from "./CrestHUD.svelte";
     import { UserLoadout } from "#lib/class/UserLoadout.svelte.ts";
+    import { browser } from '$app/env';
 
     let { loadout }: { loadout: UserLoadout} = $props();
 
@@ -13,6 +14,8 @@
     const MIN_CREST_HUD_HEIGHT = 208;
 
     $effect(() => {
+        if (!browser) return;
+
         const observer = new ResizeObserver(() => { 
             crestHUDScale = (1) * Math.min(crestHUDContainer.clientWidth / MIN_CREST_HUD_WIDTH, 1);
         });
